@@ -212,42 +212,29 @@ body.dark-theme .theme-btn {
     overflow: hidden;
     transition: max-height 0.3s ease-out;
     background-color: var(--bg-color);
+    padding: 0; /* Убираем лишние отступы у самого контейнера */
 }
 
-/* --- Контейнер для зеленых кнопок (внутренние отступы) --- */
-/* Мы задаем отступы прямо здесь, чтобы кнопки не прилипали к краям */
-#Акушерство, .accordion-content {
-    padding: 0 10px; /* Боковые отступы для контента */
-}
-
-/* --- Стили для зеленых кнопок (ИДЕНТИЧНО ФОТО) --- */
+/* --- Стили для зеленых кнопок --- */
 .template-btn {
     display: block;
-    width: 100%;
-    margin: 10px 0; /* Отступы сверху и снизу между кнопками */
-    padding: 18px 15px;
-    background-color: #4caf50; /* Классический зеленый */
+    width: calc(100% - 20px); /* Ширина кнопки минус отступы по бокам */
+    margin: 10px auto; /* Центрируем кнопку и даем отступ сверху/снизу */
+    padding: 16px 15px;
+    background-color: #4caf50; /* Зеленый как на фото */
     color: white;
     border: none;
-    border-radius: 10px; /* Закругления */
+    border-radius: 8px; /* Закругления как на фото */
     font-size: 16px;
     text-align: center;
     cursor: pointer;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     transition: background-color 0.2s, transform 0.1s;
 }
 
 .template-btn:active {
     background-color: #388e3c;
     transform: scale(0.98);
-}
-
-/* Убираем лишний отступ у самой первой и последней кнопки внутри блока */
-.template-btn:first-child {
-    margin-top: 15px;
-}
-.template-btn:last-child {
-    margin-bottom: 15px;
 }
 
 /* --- Модальное окно --- */
