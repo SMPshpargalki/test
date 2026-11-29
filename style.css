@@ -145,7 +145,7 @@ body.dark-theme .theme-btn {
 }
 
 /* =========================================
-   НОВЫЕ СТИЛИ ДЛЯ СТРАНИЦЫ ШАБЛОНОВ
+   СТИЛИ ДЛЯ СТРАНИЦЫ ШАБЛОНОВ (ТОЧЬ-В-ТОЧЬ)
    ========================================= */
 
 /* Кнопка "Назад" */
@@ -173,18 +173,17 @@ body.dark-theme .theme-btn {
     border-radius: 12px;
     overflow: hidden;
     box-shadow: var(--shadow);
-    /* Важно для плавного раскрытия */
     background-color: var(--bg-color); 
 }
 
 .accordion-header {
     width: 100%;
-    padding: 18px 15px;
-    background-color: #3b82f6; /* Синий */
+    padding: 18px 20px;
+    background-color: #4b8bf5; /* Синий как на фото */
     color: white;
     border: none;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 17px;
+    font-weight: 500;
     text-align: left;
     cursor: pointer;
     display: flex;
@@ -194,13 +193,13 @@ body.dark-theme .theme-btn {
 }
 
 .accordion-header:active {
-    background-color: #2563eb;
+    background-color: #3b76db;
 }
 
 .accordion-header::after {
     content: '+';
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 22px;
+    font-weight: 300;
     transition: transform 0.3s;
 }
 
@@ -215,27 +214,40 @@ body.dark-theme .theme-btn {
     background-color: var(--bg-color);
 }
 
-/* --- Стили для зеленых кнопок (как на 1 фото) --- */
+/* --- Контейнер для зеленых кнопок (внутренние отступы) --- */
+/* Мы задаем отступы прямо здесь, чтобы кнопки не прилипали к краям */
+#Акушерство, .accordion-content {
+    padding: 0 10px; /* Боковые отступы для контента */
+}
+
+/* --- Стили для зеленых кнопок (ИДЕНТИЧНО ФОТО) --- */
 .template-btn {
-    display: block; 
-    width: calc(100% - 20px); /* Отступы по 10px с каждой стороны */
-    margin: 10px auto; /* Центрируем и делаем отступы между кнопками */
+    display: block;
+    width: 100%;
+    margin: 10px 0; /* Отступы сверху и снизу между кнопками */
     padding: 18px 15px;
-    background-color: #10b981; /* Изумрудно-зеленый (ближе к 1 фото) */
+    background-color: #4caf50; /* Классический зеленый */
     color: white;
     border: none;
     border-radius: 10px; /* Закругления */
     font-size: 16px;
-    text-align: center; /* Текст по центру */
+    text-align: center;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15); /* Легкая тень */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     transition: background-color 0.2s, transform 0.1s;
-    text-decoration: none;
 }
 
 .template-btn:active {
-    background-color: #059669; /* Темнее при нажатии */
-    transform: scale(0.98); /* Легкое нажатие */
+    background-color: #388e3c;
+    transform: scale(0.98);
+}
+
+/* Убираем лишний отступ у самой первой и последней кнопки внутри блока */
+.template-btn:first-child {
+    margin-top: 15px;
+}
+.template-btn:last-child {
+    margin-bottom: 15px;
 }
 
 /* --- Модальное окно --- */
