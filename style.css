@@ -7,9 +7,6 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-/* =========================
-   🌗 1. ЦВЕТА И ТЕМЫ (взято из эталона)
-   ========================= */
 :root {
     --bg-color: #ffffff;
     --text-color: #222;
@@ -18,13 +15,12 @@
     --panel-border: #ccc;
     --shadow: 0 2px 8px rgba(0,0,0,0.15);
 
-    --btn-main: #e63946;   /* Красный (главное меню) */
-    --btn-sub: #4682B4;    /* Синий (аккордеон) */
-    --btn-child: #4CAF50;  /* Зеленый (кнопки шаблонов) */
+    --btn-main: #e63946;   /* Красный */
+    --btn-sub: #4682B4;    /* Синий */
+    --btn-child: #4CAF50;  /* Зеленый */
     --btn-text: #ffffff;
 }
 
-/* 🌙 Темная тема */
 body.dark-theme {
     --bg-color: #111;
     --text-color: #e6e6e6;
@@ -34,8 +30,8 @@ body.dark-theme {
     --shadow: 0 2px 8px rgba(0,0,0,0.45);
 
     --btn-main: #e63946;
-    --btn-sub: #5b8cc7;    /* Чуть светлее синий для темной темы */
-    --btn-child: #66d179;  /* Чуть светлее зеленый для темной темы */
+    --btn-sub: #5b8cc7;
+    --btn-child: #66d179;
     --btn-text: #ffffff;
 }
 
@@ -53,11 +49,36 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    background-color: var(--panel-bg); /* Используем переменную */
+    background-color: var(--panel-bg);
     position: sticky;
     top: 0;
     z-index: 10;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.05); /* Легкая тень для шапки */
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Красная кнопка "Назад" */
+.back-btn {
+    background-color: var(--btn-main);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.back-btn:active {
+    transform: scale(0.95);
+    opacity: 0.8;
 }
 
 .logo {
@@ -121,10 +142,10 @@ h1 {
 }
 
 #search-input:focus {
-    border-color: var(--btn-main); /* Красная рамка при фокусе */
+    border-color: var(--btn-main);
 }
 
-/* Меню кнопок (Главная страница) */
+/* Меню кнопок */
 .menu {
     display: flex;
     flex-direction: column;
@@ -135,10 +156,10 @@ h1 {
 .menu-btn {
     width: 100%;
     padding: 18px 15px;
-    background-color: var(--btn-main); /* Красный из эталона */
+    background-color: var(--btn-main);
     color: var(--btn-text);
     border: none;
-    border-radius: 14px; /* Чуть больше закругление как в эталоне */
+    border-radius: 14px;
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
@@ -159,19 +180,6 @@ h1 {
    СТРАНИЦА ШАБЛОНОВ
    ========================================= */
 
-/* Кнопка "Назад" */
-.back-btn {
-    background: transparent;
-    border: none;
-    font-size: 28px;
-    color: var(--text-color);
-    cursor: pointer;
-    padding-right: 5px;
-    display: flex;
-    align-items: center;
-    line-height: 1;
-}
-
 /* --- Аккордеон нозологий --- */
 .accordion-container {
     padding: 15px 20px;
@@ -190,7 +198,7 @@ h1 {
 .accordion-header {
     width: 100%;
     padding: 18px 20px;
-    background-color: var(--btn-sub); /* Синий из эталона */
+    background-color: var(--btn-sub);
     color: var(--btn-text);
     border: none;
     font-size: 17px;
@@ -207,15 +215,9 @@ h1 {
     opacity: 0.9;
 }
 
+/* УБРАЛИ ЗНАКИ ПЛЮС И МИНУС */
 .accordion-header::after {
-    content: '+';
-    font-size: 22px;
-    font-weight: 300;
-    transition: transform 0.3s;
-}
-
-.accordion-item.active .accordion-header::after {
-    content: '−';
+    display: none; 
 }
 
 .accordion-content {
@@ -229,13 +231,13 @@ h1 {
 /* --- Стили для зеленых кнопок --- */
 .template-btn {
     display: block;
-    width: calc(100% - 24px); /* Отступы по 12px с каждой стороны */
+    width: calc(100% - 24px);
     margin: 10px auto; 
     padding: 15px 12px;
-    background-color: var(--btn-child); /* Зеленый из эталона */
+    background-color: var(--btn-child);
     color: var(--btn-text);
     border: none;
-    border-radius: 12px; /* Как в эталоне */
+    border-radius: 12px;
     font-size: 16px;
     text-align: center;
     cursor: pointer;
@@ -248,7 +250,6 @@ h1 {
     transform: scale(0.98);
 }
 
-/* Убираем лишние отступы у первой/последней кнопки */
 .template-btn:first-child {
     margin-top: 5px;
 }
@@ -256,7 +257,9 @@ h1 {
     margin-bottom: 5px;
 }
 
-/* --- Модальное окно --- */
+/* =========================================
+   МОДАЛЬНОЕ ОКНО (ВО ВЕСЬ ЭКРАН)
+   ========================================= */
 .modal {
     display: none;
     position: fixed;
@@ -265,37 +268,60 @@ h1 {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.6);
-    backdrop-filter: blur(3px);
+    background-color: var(--bg-color); /* Фон на весь экран */
+    flex-direction: column;
 }
 
 .modal-content {
-    background-color: var(--panel-bg);
-    margin: 10% auto;
-    padding: 20px;
-    border-radius: 15px;
-    width: 90%;
-    max-width: 500px;
-    max-height: 80vh;
-    overflow-y: auto;
+    background-color: var(--bg-color);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
     position: relative;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    color: var(--text-color);
+    overflow: hidden;
 }
 
-.close-modal {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 28px;
-    font-weight: bold;
-    cursor: pointer;
+/* Заголовок модалки */
+.modal-header {
+    padding: 20px;
+    font-size: 20px;
+    font-weight: 600;
     color: var(--text-color);
+    background-color: var(--panel-bg);
+    border-bottom: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0;
 }
 
+/* Тело модалки (прокручиваемое) */
 .modal-body-text {
+    flex: 1; /* Занимает всё свободное место */
+    padding: 20px;
     line-height: 1.5;
-    font-size: 15px;
-    margin-top: 15px;
+    font-size: 16px;
+    overflow-y: auto; /* Скролл только здесь */
     white-space: pre-wrap;
+    color: var(--text-color);
+}
+
+/* Кнопка "Закрыть" внизу */
+.modal-close-btn {
+    width: 100%;
+    padding: 20px;
+    background-color: var(--btn-main);
+    color: white;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin: 0;
+    border-radius: 0; /* Убираем закругления, чтобы было впритык к низу */
+}
+
+.modal-close-btn:active {
+    background-color: #c0303a;
 }
