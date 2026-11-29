@@ -99,9 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 parent.classList.toggle('active');
 
                 if (parent.classList.contains('active')) {
-                    // Небольшая задержка + запас высоты, чтобы тени и отступы не обрезались
                     setTimeout(() => {
-                        content.style.maxHeight = (content.scrollHeight + 30) + "px";
+                        // Вычисляем высоту + запас в 20 пикселей для теней и отступов
+                        content.style.maxHeight = (content.scrollHeight + 20) + "px";
                     }, 10);
                 } else {
                     content.style.maxHeight = null;
