@@ -713,6 +713,7 @@ t°C 37,5С
 на прокладке мажущие выделения темно-красного цвета, не обильные.` }];
 
 
+
 // Создаем кнопки после загрузки DOM
 document.addEventListener("DOMContentLoaded", () => {
     // Используем querySelector с атрибутом для надежного поиска кириллического ID
@@ -723,12 +724,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    // Добавляем внутренний отступ для контейнера, чтобы кнопки не прилипали к краям
+    container.style.padding = "5px 0";
+
     АкушерствоTemplates.forEach(item => {
         const btn = document.createElement("button");
-        btn.className = "template-btn"; // <-- ИСПРАВЛЕНО (было child-btn)
+        btn.className = "template-btn";
         btn.textContent = item.text;
 
-        // <-- ИСПРАВЛЕНО: передаем два аргумента (заголовок и текст)
         btn.onclick = () => window.openModal(item.text, item.modal);
 
         container.appendChild(btn);
