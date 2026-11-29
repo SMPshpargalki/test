@@ -715,7 +715,8 @@ t°C 37,5С
 
 // Создаем кнопки после загрузки DOM
 document.addEventListener("DOMContentLoaded", () => {
-    const container = document.getElementById("Акушерство");
+    // Используем querySelector с атрибутом для надежного поиска кириллического ID
+    const container = document.querySelector('[id="Акушерство"]');
 
     if (!container) {
         console.error("Container #Акушерство не найден.");
@@ -726,10 +727,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = document.createElement("button");
         btn.className = "template-btn"; // <-- ИСПРАВЛЕНО (было child-btn)
         btn.textContent = item.text;
-        
+
         // <-- ИСПРАВЛЕНО: передаем два аргумента (заголовок и текст)
         btn.onclick = () => window.openModal(item.text, item.modal);
-        
+
         container.appendChild(btn);
     });
 });
