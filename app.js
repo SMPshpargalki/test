@@ -100,8 +100,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (parent.classList.contains('active')) {
                     setTimeout(() => {
-                        // Вычисляем высоту + запас в 20 пикселей для теней и отступов
-                        content.style.maxHeight = (content.scrollHeight + 20) + "px";
+                        // ВАЖНО: Запас высоты увеличен до 40 пикселей, 
+                        // чтобы нижняя кнопка с отступами не обрезалась
+                        content.style.maxHeight = (content.scrollHeight + 40) + "px";
                     }, 10);
                 } else {
                     content.style.maxHeight = null;
