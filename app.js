@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // --- Переключение темы ---
+    // --- 1. Переключение темы (светлая/тёмная) ---
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
 
+    // Проверяем сохранённую тему в localStorage
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
         body.classList.add('dark-theme');
@@ -12,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         themeToggle.textContent = '🌙';
     }
 
+    // Обработчик клика по кнопке темы
     themeToggle.addEventListener('click', () => {
         body.classList.toggle('dark-theme');
         if (body.classList.contains('dark-theme')) {
@@ -23,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Живой поиск по кнопкам ---
+    // --- 2. Живой поиск по кнопкам ---
     const searchInput = document.getElementById('search-input');
     const menuButtons = document.querySelectorAll('.menu-btn');
 
@@ -40,11 +42,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Заглушки для кнопок ---
+    // --- 3. Заглушки для кнопок (пока мертвые) ---
+    // Тут потом ты сможешь прикрутить свои скрипты для каждого раздела
     menuButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             const title = btn.getAttribute('data-title');
             console.log(`Нажата кнопка: ${title}. Тут будет твой скрипт.`);
         });
     });
+
+    // --- 4. Регистрация Service Worker для PWA (офлайн-режим) ---
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./service-worker.js')
+                .then((reg) => {
+                    console.log('Service Worker успешно зарегистрирован. Scope:', reg.scope);
+                })
+                .catch((err) => {
+                    console.error('Ошибка регистрации Service Worker:', err);
+                });
+        });
+    }
+    
 });
