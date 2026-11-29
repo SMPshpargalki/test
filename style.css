@@ -143,3 +143,137 @@ body.dark-theme .theme-btn {
 .menu-btn.hidden {
     display: none;
 }
+
+/* =========================================
+   НОВЫЕ СТИЛИ ДЛЯ СТРАНИЦЫ ШАБЛОНОВ
+   ========================================= */
+
+/* Кнопка "Назад" */
+.back-btn {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: var(--text-color);
+    cursor: pointer;
+    padding-right: 5px;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+
+/* --- Аккордеон нозологий --- */
+.accordion-container {
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.accordion-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 18px 15px;
+    background-color: #3b82f6; /* Синий */
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.accordion-header:active {
+    background-color: #2563eb;
+}
+
+.accordion-header::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+
+.accordion-item.active .accordion-header::after {
+    content: '−';
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background-color: var(--bg-color);
+}
+
+.template-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #10b981; /* Зелёный */
+    color: white;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.template-btn:last-child {
+    border-bottom: none;
+}
+
+.template-btn:active {
+    background-color: #059669;
+}
+
+/* --- Модальное окно --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background-color: var(--bg-color);
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    color: var(--text-color);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.modal-body-text {
+    line-height: 1.5;
+    font-size: 15px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
