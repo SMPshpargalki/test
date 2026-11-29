@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goToTemplates = function() {
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
-        backBtn.style.display = 'flex'; // Показываем кнопку назад
+        backBtn.style.display = 'flex';
         headerTitle.textContent = 'Нозологии';
         window.scrollTo(0, 0);
     };
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goBack = function() {
         pageTemplates.style.display = 'none';
         pageMain.style.display = 'block';
-        backBtn.style.display = 'none'; // Скрываем кнопку назад
+        backBtn.style.display = 'none';
         headerTitle.textContent = 'СМП Шпаргалки';
         window.scrollTo(0, 0);
     };
@@ -86,7 +86,8 @@ document.addEventListener('DOMContentLoaded', () => {
             header.addEventListener('click', () => {
                 const parent = header.parentElement;
                 const content = parent.querySelector('.accordion-content');
-                
+
+                // Закрываем все остальные открытые вкладки
                 document.querySelectorAll('.accordion-item.active').forEach(item => {
                     if (item !== parent) {
                         item.classList.remove('active');
@@ -94,10 +95,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
 
+                // Переключаем текущую
                 parent.classList.toggle('active');
-                
+
                 if (parent.classList.contains('active')) {
-                    content.style.maxHeight = content.scrollHeight + "px";
+                    // Небольшая задержка, чтобы браузер успел отрисовать
+                    // динамически добавленные кнопки перед расчетом высоты
+                    setTimeout(() => {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }, 10);
                 } else {
                     content.style.maxHeight = null;
                 }
