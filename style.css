@@ -179,7 +179,7 @@ body.dark-theme .theme-btn {
 .accordion-header {
     width: 100%;
     padding: 18px 20px;
-    background-color: #4b8bf5; /* Синий как на фото */
+    background-color: #4b8bf5; /* Синий */
     color: white;
     border: none;
     font-size: 17px;
@@ -212,19 +212,19 @@ body.dark-theme .theme-btn {
     overflow: hidden;
     transition: max-height 0.3s ease-out;
     background-color: var(--bg-color);
-    padding: 0; /* Убираем лишние отступы у самого контейнера */
+    padding: 0;
 }
 
 /* --- Стили для зеленых кнопок --- */
 .template-btn {
     display: block;
-    width: calc(100% - 20px); /* Ширина кнопки минус отступы по бокам */
-    margin: 10px auto; /* Центрируем кнопку и даем отступ сверху/снизу */
-    padding: 16px 15px;
-    background-color: #4caf50; /* Зеленый как на фото */
+    width: calc(100% - 24px); /* Отступы по 12px с каждой стороны */
+    margin: 10px auto; /* Центрируем и отступы между кнопками */
+    padding: 15px 12px;
+    background-color: #4CAF50; /* Тот самый зеленый */
     color: white;
     border: none;
-    border-radius: 8px; /* Закругления как на фото */
+    border-radius: 10px;
     font-size: 16px;
     text-align: center;
     cursor: pointer;
@@ -233,8 +233,16 @@ body.dark-theme .theme-btn {
 }
 
 .template-btn:active {
-    background-color: #388e3c;
+    background-color: #388E3C;
     transform: scale(0.98);
+}
+
+/* Убираем лишние отступы у первой/последней кнопки, чтобы не было пустот */
+.template-btn:first-child {
+    margin-top: 5px;
+}
+.template-btn:last-child {
+    margin-bottom: 5px;
 }
 
 /* --- Модальное окно --- */
