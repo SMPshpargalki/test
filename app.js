@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goToTemplates = function() {
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
-        backBtn.style.display = 'flex';
+        backBtn.style.display = 'block'; // Показываем красную кнопку
         headerTitle.textContent = 'Нозологии';
         window.scrollTo(0, 0);
     };
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goBack = function() {
         pageTemplates.style.display = 'none';
         pageMain.style.display = 'block';
-        backBtn.style.display = 'none';
+        backBtn.style.display = 'none'; // Скрываем кнопку
         headerTitle.textContent = 'СМП Шпаргалки';
         window.scrollTo(0, 0);
     };
@@ -87,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const parent = header.parentElement;
                 const content = parent.querySelector('.accordion-content');
 
-                // Закрываем все остальные открытые вкладки
                 document.querySelectorAll('.accordion-item.active').forEach(item => {
                     if (item !== parent) {
                         item.classList.remove('active');
@@ -95,13 +94,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
 
-                // Переключаем текущую
                 parent.classList.toggle('active');
 
                 if (parent.classList.contains('active')) {
                     setTimeout(() => {
-                        // ВАЖНО: Запас высоты увеличен до 40 пикселей, 
-                        // чтобы нижняя кнопка с отступами не обрезалась
                         content.style.maxHeight = (content.scrollHeight + 40) + "px";
                     }, 10);
                 } else {
@@ -111,18 +107,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 5. Модальное окно ---
+    // Закрытие модального окна по клику на фон (опционально, но удобно)
     const modal = document.getElementById('template-modal');
     if (modal) {
-        const closeModal = document.querySelector('.close-modal');
-
-        closeModal.addEventListener('click', () => {
-            modal.style.display = "none";
-        });
-
+        // Так как мы теперь растянули окно на весь экран, клик по фону 
+        // будет закрывать его только если кликнуть по самой подложке (что маловероятно)
         window.addEventListener('click', (event) => {
             if (event.target === modal) {
-                modal.style.display = "none";
+                window.closeModal();
             }
         });
     }
