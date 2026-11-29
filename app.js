@@ -48,17 +48,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageTemplates = document.getElementById('page-templates');
     const backBtn = document.getElementById('back-btn');
     const headerLogo = document.getElementById('header-logo');
-    const themeBtn = document.getElementById('theme-toggle'); // Получаем кнопку темы
+    const themeBtn = document.getElementById('theme-toggle');
+    const headerTitle = document.getElementById('header-title');
+    const headerSubtitle = document.getElementById('header-subtitle'); // Новый элемент
 
     // Функция перехода на страницу шаблонов
     window.goToTemplates = function() {
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
         
-        // Скрываем логотип, показываем кнопку "Назад" и скрываем кнопку темы
+        // Скрываем логотип, показываем кнопку "Назад"
         headerLogo.classList.add('hidden-logo');
         backBtn.style.display = 'block'; 
-        themeBtn.classList.add('hidden-btn'); // <-- Скрываем тему
+        
+        // Скрываем кнопку темы и показываем "Шаблоны"
+        themeBtn.classList.add('hidden-btn');
+        headerSubtitle.style.display = 'block';
+        
+        // Меняем главный заголовок
+        headerTitle.textContent = 'СМП Шпаргалки'; // Или можно оставить пустым, если "Шаблоны" достаточно
         
         window.scrollTo(0, 0);
     };
@@ -68,10 +76,13 @@ document.addEventListener('DOMContentLoaded', () => {
         pageTemplates.style.display = 'none';
         pageMain.style.display = 'block';
         
-        // Показываем логотип, скрываем кнопку "Назад" и возвращаем кнопку темы
+        // Показываем логотип, скрываем кнопку "Назад"
         headerLogo.classList.remove('hidden-logo');
         backBtn.style.display = 'none'; 
-        themeBtn.classList.remove('hidden-btn'); // <-- Показываем тему
+        
+        // Возвращаем кнопку темы и скрываем "Шаблоны"
+        themeBtn.classList.remove('hidden-btn');
+        headerSubtitle.style.display = 'none';
         
         window.scrollTo(0, 0);
     };
