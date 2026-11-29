@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // --- 1. Переключение темы (светлая/тёмная) ---
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     searchInput.addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase().trim();
-        
+
         menuButtons.forEach(btn => {
             const title = btn.getAttribute('data-title').toLowerCase();
             if (title.includes(query)) {
@@ -51,17 +51,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- 4. Регистрация Service Worker для PWA (офлайн-режим) ---
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./service-worker.js')
-                .then((reg) => {
-                    console.log('Service Worker успешно зарегистрирован. Scope:', reg.scope);
-                })
-                .catch((err) => {
-                    console.error('Ошибка регистрации Service Worker:', err);
-                });
-        });
-    }
-    
 });
