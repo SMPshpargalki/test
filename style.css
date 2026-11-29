@@ -15,9 +15,9 @@
     --panel-border: #ccc;
     --shadow: 0 2px 8px rgba(0,0,0,0.15);
 
-    --btn-main: #e63946;   /* Красный */
-    --btn-sub: #4682B4;    /* Синий */
-    --btn-child: #4CAF50;  /* Зеленый */
+    --btn-main: #e63946;   
+    --btn-sub: #4682B4;    
+    --btn-child: #4CAF50;  
     --btn-text: #ffffff;
 }
 
@@ -62,14 +62,12 @@ body {
     gap: 15px;
 }
 
-/* Логотип */
 .logo {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* Класс для скрытия логотипа */
 .logo.hidden-logo {
     display: none;
 }
@@ -98,7 +96,6 @@ h1 {
     color: var(--text-color);
 }
 
-/* Красная кнопка "Назад" */
 .back-btn {
     background-color: var(--btn-main);
     color: white;
@@ -117,7 +114,6 @@ h1 {
     opacity: 0.8;
 }
 
-/* Кнопка темы */
 .theme-btn {
     background: var(--panel-sub-bg);
     border: none;
@@ -132,7 +128,6 @@ h1 {
     transition: background 0.2s;
 }
 
-/* Класс для скрытия кнопки темы */
 .theme-btn.hidden-btn {
     display: none;
 }
@@ -268,7 +263,7 @@ h1 {
 }
 
 /* =========================================
-   МОДАЛЬНОЕ ОКНО (КАРТОЧКА ПО ЦЕНТРУ)
+   МОДАЛЬНОЕ ОКНО (С КНОПКОЙ ВНИЗУ СПРАВА)
    ========================================= */
 .modal {
     display: none;
@@ -297,10 +292,12 @@ h1 {
     position: relative;
 }
 
+/* Зона прокрутки (заголовок + текст) */
 .modal-scroll-area {
     flex: 1;
     overflow-y: auto;
     padding: 20px;
+    padding-bottom: 10px; /* Чуть меньше снизу, чтобы кнопка была ближе */
 }
 
 .modal-header {
@@ -317,20 +314,31 @@ h1 {
     color: var(--text-color);
 }
 
+/* Футер с кнопкой (внизу) */
+.modal-footer {
+    padding: 15px 20px;
+    background-color: var(--panel-bg);
+    display: flex;
+    justify-content: flex-end; /* Выравниваем кнопку по правому краю */
+    border-top: 1px solid var(--panel-border); /* Легкая полоска разделителя */
+    flex-shrink: 0;
+}
+
+/* Кнопка "Закрыть" как на скриншоте, но справа */
 .modal-close-btn {
-    width: 100%;
-    padding: 20px;
     background-color: var(--btn-main);
     color: white;
     border: none;
-    font-size: 18px;
-    font-weight: 600;
+    border-radius: 10px; /* Закругления как на фото */
+    padding: 12px 24px; /* Отступы внутри кнопки */
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.2s;
-    border-radius: 0; 
-    flex-shrink: 0; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Легкая тень */
+    transition: transform 0.1s, background-color 0.2s;
 }
 
 .modal-close-btn:active {
     background-color: #c0303a;
+    transform: scale(0.95);
 }
