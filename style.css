@@ -7,22 +7,36 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+/* =========================
+   🌗 1. ЦВЕТА И ТЕМЫ (взято из эталона)
+   ========================= */
 :root {
-    --bg-color: #f8f9fa;
-    --text-color: #1a1a1a;
-    --primary-red: #dc3545;
-    --header-bg: #ffffff;
-    --input-bg: #ffffff;
-    --input-border: #cccccc;
-    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+    --bg-color: #ffffff;
+    --text-color: #222;
+    --panel-bg: #ffffff;
+    --panel-sub-bg: #f7f7f7;
+    --panel-border: #ccc;
+    --shadow: 0 2px 8px rgba(0,0,0,0.15);
+
+    --btn-main: #e63946;   /* Красный (главное меню) */
+    --btn-sub: #4682B4;    /* Синий (аккордеон) */
+    --btn-child: #4CAF50;  /* Зеленый (кнопки шаблонов) */
+    --btn-text: #ffffff;
 }
 
+/* 🌙 Темная тема */
 body.dark-theme {
-    --bg-color: #121212;
-    --text-color: #f1f1f1;
-    --header-bg: #1e1e1e;
-    --input-bg: #2c2c2c;
-    --input-border: #444;
+    --bg-color: #111;
+    --text-color: #e6e6e6;
+    --panel-bg: #1d1d1d;
+    --panel-sub-bg: #242424;
+    --panel-border: #333;
+    --shadow: 0 2px 8px rgba(0,0,0,0.45);
+
+    --btn-main: #e63946;
+    --btn-sub: #5b8cc7;    /* Чуть светлее синий для темной темы */
+    --btn-child: #66d179;  /* Чуть светлее зеленый для темной темы */
+    --btn-text: #ffffff;
 }
 
 body {
@@ -39,10 +53,11 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    background-color: var(--header-bg);
+    background-color: var(--panel-bg); /* Используем переменную */
     position: sticky;
     top: 0;
     z-index: 10;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05); /* Легкая тень для шапки */
 }
 
 .logo {
@@ -76,7 +91,7 @@ h1 {
 }
 
 .theme-btn {
-    background: #f0f0f0;
+    background: var(--panel-sub-bg);
     border: none;
     border-radius: 50%;
     width: 40px;
@@ -89,10 +104,6 @@ h1 {
     transition: background 0.2s;
 }
 
-body.dark-theme .theme-btn {
-    background: #333;
-}
-
 /* Поиск */
 .search-container {
     padding: 10px 20px 20px;
@@ -102,18 +113,18 @@ body.dark-theme .theme-btn {
     width: 100%;
     padding: 12px 15px;
     font-size: 16px;
-    border: 1px solid var(--input-border);
+    border: 1px solid var(--panel-border);
     border-radius: 10px;
-    background-color: var(--input-bg);
+    background-color: var(--panel-bg);
     color: var(--text-color);
     outline: none;
 }
 
 #search-input:focus {
-    border-color: var(--primary-red);
+    border-color: var(--btn-main); /* Красная рамка при фокусе */
 }
 
-/* Меню кнопок */
+/* Меню кнопок (Главная страница) */
 .menu {
     display: flex;
     flex-direction: column;
@@ -124,10 +135,10 @@ body.dark-theme .theme-btn {
 .menu-btn {
     width: 100%;
     padding: 18px 15px;
-    background-color: var(--primary-red);
-    color: white;
+    background-color: var(--btn-main); /* Красный из эталона */
+    color: var(--btn-text);
     border: none;
-    border-radius: 12px;
+    border-radius: 14px; /* Чуть больше закругление как в эталоне */
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
@@ -145,7 +156,7 @@ body.dark-theme .theme-btn {
 }
 
 /* =========================================
-   СТИЛИ ДЛЯ СТРАНИЦЫ ШАБЛОНОВ (ТОЧЬ-В-ТОЧЬ)
+   СТРАНИЦА ШАБЛОНОВ
    ========================================= */
 
 /* Кнопка "Назад" */
@@ -173,14 +184,14 @@ body.dark-theme .theme-btn {
     border-radius: 12px;
     overflow: hidden;
     box-shadow: var(--shadow);
-    background-color: var(--bg-color); 
+    background-color: var(--panel-bg); 
 }
 
 .accordion-header {
     width: 100%;
     padding: 18px 20px;
-    background-color: #4b8bf5; /* Синий */
-    color: white;
+    background-color: var(--btn-sub); /* Синий из эталона */
+    color: var(--btn-text);
     border: none;
     font-size: 17px;
     font-weight: 500;
@@ -193,7 +204,7 @@ body.dark-theme .theme-btn {
 }
 
 .accordion-header:active {
-    background-color: #3b76db;
+    opacity: 0.9;
 }
 
 .accordion-header::after {
@@ -219,12 +230,12 @@ body.dark-theme .theme-btn {
 .template-btn {
     display: block;
     width: calc(100% - 24px); /* Отступы по 12px с каждой стороны */
-    margin: 10px auto; /* Центрируем и отступы между кнопками */
+    margin: 10px auto; 
     padding: 15px 12px;
-    background-color: #4CAF50; /* Тот самый зеленый */
-    color: white;
+    background-color: var(--btn-child); /* Зеленый из эталона */
+    color: var(--btn-text);
     border: none;
-    border-radius: 10px;
+    border-radius: 12px; /* Как в эталоне */
     font-size: 16px;
     text-align: center;
     cursor: pointer;
@@ -233,11 +244,11 @@ body.dark-theme .theme-btn {
 }
 
 .template-btn:active {
-    background-color: #388E3C;
+    opacity: 0.9;
     transform: scale(0.98);
 }
 
-/* Убираем лишние отступы у первой/последней кнопки, чтобы не было пустот */
+/* Убираем лишние отступы у первой/последней кнопки */
 .template-btn:first-child {
     margin-top: 5px;
 }
@@ -259,7 +270,7 @@ body.dark-theme .theme-btn {
 }
 
 .modal-content {
-    background-color: var(--bg-color);
+    background-color: var(--panel-bg);
     margin: 10% auto;
     padding: 20px;
     border-radius: 15px;
