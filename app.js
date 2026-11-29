@@ -99,10 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 parent.classList.toggle('active');
 
                 if (parent.classList.contains('active')) {
-                    // Небольшая задержка, чтобы браузер успел отрисовать
-                    // динамически добавленные кнопки перед расчетом высоты
+                    // Небольшая задержка + запас высоты, чтобы тени и отступы не обрезались
                     setTimeout(() => {
-                        content.style.maxHeight = content.scrollHeight + "px";
+                        content.style.maxHeight = (content.scrollHeight + 30) + "px";
                     }, 10);
                 } else {
                     content.style.maxHeight = null;
