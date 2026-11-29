@@ -47,14 +47,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageMain = document.getElementById('page-main');
     const pageTemplates = document.getElementById('page-templates');
     const backBtn = document.getElementById('back-btn');
-    const headerTitle = document.getElementById('header-title');
+    const headerLogo = document.getElementById('header-logo');
+    const themeBtn = document.getElementById('theme-toggle'); // Получаем кнопку темы
 
     // Функция перехода на страницу шаблонов
     window.goToTemplates = function() {
         pageMain.style.display = 'none';
         pageTemplates.style.display = 'block';
-        backBtn.style.display = 'block'; // Показываем красную кнопку
-        headerTitle.textContent = 'Нозологии';
+        
+        // Скрываем логотип, показываем кнопку "Назад" и скрываем кнопку темы
+        headerLogo.classList.add('hidden-logo');
+        backBtn.style.display = 'block'; 
+        themeBtn.classList.add('hidden-btn'); // <-- Скрываем тему
+        
         window.scrollTo(0, 0);
     };
 
@@ -62,8 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.goBack = function() {
         pageTemplates.style.display = 'none';
         pageMain.style.display = 'block';
-        backBtn.style.display = 'none'; // Скрываем кнопку
-        headerTitle.textContent = 'СМП Шпаргалки';
+        
+        // Показываем логотип, скрываем кнопку "Назад" и возвращаем кнопку темы
+        headerLogo.classList.remove('hidden-logo');
+        backBtn.style.display = 'none'; 
+        themeBtn.classList.remove('hidden-btn'); // <-- Показываем тему
+        
         window.scrollTo(0, 0);
     };
 
@@ -107,11 +116,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Закрытие модального окна по клику на фон (опционально, но удобно)
+    // --- 5. Модальное окно ---
     const modal = document.getElementById('template-modal');
     if (modal) {
-        // Так как мы теперь растянули окно на весь экран, клик по фону 
-        // будет закрывать его только если кликнуть по самой подложке (что маловероятно)
         window.addEventListener('click', (event) => {
             if (event.target === modal) {
                 window.closeModal();
