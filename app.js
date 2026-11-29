@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 2. Живой поиск ---
+    // --- 2. Живой поиск (только на главной) ---
     const searchInput = document.getElementById('search-input');
     const menuButtons = document.querySelectorAll('.menu-btn');
 
@@ -43,19 +43,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 3. Переходы по кнопкам главного меню ---
+    // --- 3. Навигация между "страницами" ---
+    const pageMain = document.getElementById('page-main');
+    const pageTemplates = document.getElementById('page-templates');
+    const backBtn = document.getElementById('back-btn');
+    const headerTitle = document.getElementById('header-title');
+
+    // Функция перехода на страницу шаблонов
+    window.goToTemplates = function() {
+        pageMain.style.display = 'none';
+        pageTemplates.style.display = 'block';
+        backBtn.style.display = 'flex'; // Показываем кнопку назад
+        headerTitle.textContent = 'Нозологии';
+        window.scrollTo(0, 0);
+    };
+
+    // Функция возврата на главную
+    window.goBack = function() {
+        pageTemplates.style.display = 'none';
+        pageMain.style.display = 'block';
+        backBtn.style.display = 'none'; // Скрываем кнопку назад
+        headerTitle.textContent = 'СМП Шпаргалки';
+        window.scrollTo(0, 0);
+    };
+
+    // Обработка кликов по кнопкам главного меню
     menuButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             const title = btn.getAttribute('data-title');
             if (title === "Шаблоны карт вызовов") {
-                window.location.href = 'templates.html';
+                window.goToTemplates();
             } else {
                 console.log(`Нажата кнопка: ${title}. Тут будет твой скрипт.`);
             }
         });
     });
 
-    // --- 4. Аккордеон (только на странице templates.html) ---
+    // --- 4. Аккордеон ---
     const accordionHeaders = document.querySelectorAll('.accordion-header');
     if (accordionHeaders.length > 0) {
         accordionHeaders.forEach(header => {
@@ -63,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const parent = header.parentElement;
                 const content = parent.querySelector('.accordion-content');
                 
-                // Закрываем остальные открытые
                 document.querySelectorAll('.accordion-item.active').forEach(item => {
                     if (item !== parent) {
                         item.classList.remove('active');
@@ -82,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- 5. Модальное окно (только на templates.html) ---
+    // --- 5. Модальное окно ---
     const modal = document.getElementById('template-modal');
     if (modal) {
         const closeModal = document.querySelector('.close-modal');
