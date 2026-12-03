@@ -1,32 +1,20 @@
 /* =========================================
    1. БАЗОВЫЕ НАСТРОЙКИ И СБРОС
-========================================= */
-
+   ========================================= */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
-
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-tap-highlight-color: transparent;
 }
 
 :root {
     --bg-color: #f2f3f5;
     --text-color: #222222;
-
     --panel-bg: #ffffff;
     --panel-sub-bg: #f7f7f7;
     --panel-border: #cccccc;
-
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 
     --btn-main: #e63946;
@@ -35,22 +23,15 @@
     --btn-text: #ffffff;
 
     --header-height: 70px;
-    --template-search-height: 78px;
+    --search-height: 76px;
 }
-
-
-/* =========================================
-   2. ТЁМНАЯ ТЕМА
-========================================= */
 
 body.dark-theme {
     --bg-color: #111111;
     --text-color: #e6e6e6;
-
     --panel-bg: #1d1d1d;
     --panel-sub-bg: #242424;
     --panel-border: #333333;
-
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 
     --btn-main: #e63946;
@@ -59,646 +40,229 @@ body.dark-theme {
     --btn-text: #ffffff;
 }
 
-
-/* =========================================
-   3. HTML И BODY
-========================================= */
-
-html {
+html, body {
     width: 100%;
-    min-height: 100%;
-
-    scroll-padding-top: calc(
-        var(--header-height) +
-        var(--template-search-height) +
-        15px
-    );
-
-    overflow-x: hidden;
-}
-
-body {
-    width: 100%;
-    min-height: 100vh;
-
+    height: 100%;
+    overflow: hidden;
     background-color: var(--bg-color);
     color: var(--text-color);
-
-    transition:
-        background-color 0.3s,
-        color 0.3s;
-
-    padding-top: var(--header-height);
-    padding-bottom: 0;
-
-    overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-
 /* =========================================
-   4. ШАПКА
-========================================= */
-
+   2. ШАПКА (FIXED)
+   ========================================= */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 15px 20px;
-
     width: 100%;
     height: var(--header-height);
-
     background-color: var(--panel-bg);
-
     position: fixed;
     top: 0;
     left: 0;
-    right: 0;
-
     z-index: 120;
-
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
 }
 
-.header-left,
-.header-right {
-    display: flex;
-    align-items: center;
-
-    flex: 1;
-    min-width: 0;
-}
-
-.header-right {
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-
-/* Логотип */
-
-.logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-}
-
-.logo.hidden-logo {
-    display: none;
-}
-
-.cross {
-    background-color: #000000;
-    color: red;
-
-    font-size: 28px;
-    font-weight: bold;
-
-    border-radius: 50%;
-
-    width: 40px;
-    height: 40px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    line-height: 1;
-}
-
-body.dark-theme .cross {
-    background-color: #ffffff;
-}
-
-
-/* Заголовок */
-
-.header-title-main {
-    font-size: 24px;
-    font-weight: 800;
-
-    color: var(--text-color);
-
-    text-align: center;
-
-    flex: 2;
-    min-width: 0;
-
-    white-space: nowrap;
-}
-
-
-/* Подзаголовок */
-
-.header-subtitle {
-    font-size: 20px;
-    font-weight: 800;
-
-    color: var(--text-color);
-
-    white-space: nowrap;
-}
-
-
-/* Кнопка Назад */
-
-.back-btn {
-    background-color: var(--btn-main);
-    color: #ffffff;
-
-    border: none;
-    border-radius: 8px;
-
-    padding: 10px 18px;
-
-    font-size: 16px;
-    font-weight: 500;
-
-    cursor: pointer;
-
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-
-    transition:
-        transform 0.1s,
-        opacity 0.2s;
-}
-
-.back-btn:active {
-    transform: scale(0.95);
-    opacity: 0.8;
-}
-
-
-/* Кнопка переключения темы */
-
-.theme-btn {
-    background: var(--panel-sub-bg);
-
-    border: none;
-    border-radius: 50%;
-
-    width: 40px;
-    height: 40px;
-
-    min-width: 40px;
-
-    font-size: 20px;
-
-    cursor: pointer;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    transition: background 0.2s;
-}
-
-.theme-btn.hidden-btn {
-    display: none;
-}
-
+.header-left, .header-right { display: flex; align-items: center; flex: 1; min-width: 0; }
+.header-right { justify-content: flex-end; gap: 10px; }
+.logo { display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.logo.hidden-logo { display: none; }
+.cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
+body.dark-theme .cross { background-color: #ffffff; }
+.header-title-main { font-size: 26px; font-weight: 800; color: var(--text-color); text-align: center; flex: 2; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-subtitle { font-size: 22px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
+.back-btn { background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.back-btn:active { transform: scale(0.95); opacity: 0.8; }
+.theme-btn { background: var(--panel-sub-bg); border: none; border-radius: 50%; width: 40px; height: 40px; min-width: 40px; font-size: 22px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: background 0.2s; }
+.theme-btn.hidden-btn { display: none; }
 
 /* =========================================
-   5. ОБЩИЕ НАСТРОЙКИ ПОИСКА
-========================================= */
-
-.search-container {
-    position: fixed;
-
+   3. КОНТЕЙНЕР КОНТЕНТА (СКРОЛЛ)
+   ========================================= */
+.app-content {
+    position: absolute;
     top: var(--header-height);
-
     left: 0;
-    right: 0;
-
     width: 100%;
-    height: var(--template-search-height);
-
-    margin: 0;
-
-    padding: 12px 20px 10px;
-
-    z-index: 115;
-
-    background-color: var(--bg-color);
-
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    height: calc(100% - var(--header-height));
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
-
-/* Поля поиска */
-
-#search-input,
-#template-search-input {
-    display: block;
-
+/* =========================================
+   4. БЛОК ПОИСКА (FIXED)
+   ========================================= */
+.search-container {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
     width: 100%;
-    height: 56px;
+    height: var(--search-height);
+    padding: 12px 20px 10px;
+    background-color: var(--bg-color);
+    z-index: 115;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
 
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input {
+    display: block;
+    width: 100%;
     padding: 14px 16px;
-
-    font-size: 16px;
-
+    font-size: 18px;
     border: 1px solid var(--panel-border);
     border-radius: 12px;
-
     background-color: var(--panel-bg);
     color: var(--text-color);
-
     outline: none;
-
     box-shadow: var(--shadow);
-
     appearance: none;
     -webkit-appearance: none;
 }
 
-#search-input:focus,
-#template-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus {
     border-color: var(--btn-main);
 }
 
-#search-input::placeholder,
-#template-search-input::placeholder {
-    color: #888888;
-}
-
-
 /* =========================================
-   6. ГЛАВНАЯ СТРАНИЦА
-========================================= */
-
+   5. ГЛАВНАЯ СТРАНИЦА
+   ========================================= */
 #page-main {
-    width: 100%;
+    padding-top: var(--search-height);
+    min-height: 100%;
 }
-
-
-/* Отступ под закреплённым поиском */
 
 #page-main .menu {
     display: flex;
     flex-direction: column;
-
     gap: 12px;
-
-    padding:
-        calc(var(--template-search-height) + 15px)
-        20px
-        20px;
+    padding: 10px 20px 20px;
 }
 
-
-/* Кнопки главного меню */
-
-.menu-btn {
-    display: block;
-
-    width: 100%;
-
-    padding: 18px 15px;
-
-    background-color: var(--btn-main);
-    color: var(--btn-text);
-
-    border: none;
-    border-radius: 14px;
-
-    font-size: 16px;
-    font-weight: 500;
-
-    cursor: pointer;
-
-    box-shadow: var(--shadow);
-
-    transition:
-        transform 0.1s,
-        opacity 0.2s;
-}
-
-.menu-btn:active {
-    transform: scale(0.98);
-    opacity: 0.9;
-}
-
-.menu-btn.hidden {
-    display: none;
-}
-
+.menu-btn { display: block; width: 100%; padding: 20px 15px; background-color: var(--btn-main); color: var(--btn-text); border: none; border-radius: 14px; font-size: 18px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
+.menu-btn:active { transform: scale(0.98); opacity: 0.9; }
+.menu-btn.hidden { display: none; }
 
 /* =========================================
-   7. СТРАНИЦА ШАБЛОНОВ
-========================================= */
-
+   6. СТРАНИЦА ШАБЛОНОВ
+   ========================================= */
 #page-templates {
-    width: 100%;
+    padding-top: var(--search-height);
+    min-height: 100%;
 }
-
-
-/* Контейнер категорий */
 
 .accordion-container {
     display: flex;
     flex-direction: column;
-
     gap: 10px;
-
-    padding: 15px 20px;
+    padding: 10px 20px 40px;
 }
 
+.accordion-item { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background-color: var(--panel-bg); }
+.accordion-header { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 20px; background-color: var(--btn-sub); color: var(--btn-text); border: none; font-size: 19px; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 0.2s; }
+.accordion-header:active { opacity: 0.9; }
+.accordion-header::after { display: none; }
+.accordion-content { display: none; width: 100%; background-color: var(--bg-color); padding: 0; }
+.accordion-item.active .accordion-content { display: block; }
 
-/* Отступ под закреплённым поиском */
-
-#page-templates .accordion-container {
-    padding-top: calc(
-        var(--template-search-height) + 15px
-    );
-}
-
+.template-btn { display: block; width: calc(100% - 24px); margin: 10px auto; padding: 16px 12px; background-color: var(--btn-child); color: var(--btn-text); border: none; border-radius: 12px; font-size: 18px; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.2s, transform 0.1s; }
+.template-btn:active { opacity: 0.9; transform: scale(0.98); }
 
 /* =========================================
-   8. АККОРДЕОН КАТЕГОРИЙ
-========================================= */
-
-
-/* Категория */
-
-.accordion-item {
-    width: 100%;
-
-    border-radius: 12px;
-
-    overflow: hidden;
-
-    box-shadow: var(--shadow);
-
-    background-color: var(--panel-bg);
-}
-
-
-/* Заголовок категории */
-
-.accordion-header {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    width: 100%;
-
-    padding: 18px 20px;
-
-    background-color: var(--btn-sub);
-    color: var(--btn-text);
-
-    border: none;
-
-    font-size: 17px;
-    font-weight: 500;
-
-    text-align: left;
-
-    cursor: pointer;
-
-    transition: background-color 0.2s;
-}
-
-.accordion-header:active {
-    opacity: 0.9;
-}
-
-.accordion-header::after {
-    display: none;
-}
-
-
-/* Содержимое категории */
-
-.accordion-content {
-    display: none;
-
-    width: 100%;
-
-    overflow: visible;
-
-    background-color: var(--bg-color);
-
-    padding: 0;
-}
-
-
-/* Открытая категория */
-
-.accordion-item.active .accordion-content {
-    display: block;
-}
-
-
-/* =========================================
-   9. ПОИСК ПО ШАБЛОНАМ
-========================================= */
-
-
-/* Используется общий стиль .search-container */
-
-.template-search-container {
-    position: fixed;
-
-    top: var(--header-height);
-
-    left: 0;
-    right: 0;
-
-    z-index: 115;
-}
-
-
-/* Скрытие категорий без результатов */
-
+   7. ПОИСК ПО ШАБЛОНАМ
+   ========================================= */
 #page-templates .accordion-item.search-hidden {
     display: none !important;
 }
-
-
-/* Скрытие отдельных шаблонов */
 
 #page-templates .template-btn.search-hidden {
     display: none !important;
 }
 
-
 /* =========================================
-   10. ЗЕЛЁНЫЕ КНОПКИ ШАБЛОНОВ
-========================================= */
-
-.template-btn {
-    display: block;
-
-    width: calc(100% - 24px);
-
-    margin: 10px auto;
-
-    padding: 15px 12px;
-
-    background-color: var(--btn-child);
-    color: var(--btn-text);
-
-    border: none;
-    border-radius: 12px;
-
-    font-size: 16px;
-
-    text-align: center;
-
-    cursor: pointer;
-
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-
-    transition:
-        background-color 0.2s,
-        transform 0.1s;
-}
-
-.template-btn:active {
-    opacity: 0.9;
-    transform: scale(0.98);
-}
-
-.template-btn:first-child {
-    margin-top: 5px;
-}
-
-.template-btn:last-child {
-    margin-bottom: 5px;
-}
-
-
-/* =========================================
-   11. МОДАЛЬНОЕ ОКНО
-========================================= */
-
+   8. МОДАЛЬНОЕ ОКНО
+   ========================================= */
 .modal {
     display: none;
-
     position: fixed;
-
     z-index: 200;
-
     left: 0;
     top: 0;
-
     width: 100%;
     height: 100%;
-
-    height: 100dvh;
-
     background-color: rgba(0, 0, 0, 0.6);
-
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
-
     justify-content: center;
     align-items: center;
-
     padding: 15px;
 }
 
-
-/* Контейнер модального окна */
-
 .modal-content {
     background-color: var(--panel-bg);
-
     width: 100%;
     max-width: 500px;
-
-    height: 80vh;
-    max-height: 800px;
-
-    height: 80dvh;
-
+    height: auto;
+    max-height: 85vh;
     border-radius: 15px;
-
     display: flex;
     flex-direction: column;
-
     overflow: hidden;
-
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-
     position: relative;
 }
 
-
-/* Зона прокрутки */
-
 .modal-scroll-area {
     flex: 1;
-
     min-height: 0;
-
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-
     padding: 20px;
     padding-bottom: 10px;
 }
 
-
-/* Заголовок модального окна */
-
 .modal-header {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
-
     color: var(--text-color);
-
     margin-bottom: 15px;
 }
 
-
-/* Текст шаблона */
-
 .modal-body-text {
     line-height: 1.5;
-
-    font-size: 15px;
-
-    white-space: pre-wrap;
-
+    font-size: 17px;
+    white-space: pre-wrap; 
     overflow-wrap: anywhere;
-
     color: var(--text-color);
 }
 
-
-/* Кнопка закрытия */
+.modal-body-text img,
+.modal-body-text video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: block;
+    cursor: pointer; 
+}
 
 .modal-close-btn {
     background-color: var(--btn-main);
     color: #ffffff;
-
     border: none;
     border-radius: 10px;
-
-    padding: 12px 24px;
-
-    font-size: 16px;
+    padding: 14px 26px;
+    font-size: 18px;
     font-weight: 500;
-
     cursor: pointer;
-
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-
-    transition:
-        transform 0.1s,
-        background-color 0.2s;
-
+    transition: transform 0.1s, background-color 0.2s;
     align-self: flex-end;
-
     margin: 15px 20px;
-
     flex-shrink: 0;
 }
 
@@ -707,71 +271,960 @@ body.dark-theme .cross {
     transform: scale(0.95);
 }
 
+/* =========================================
+   9. АДАПТАЦИЯ (Мобильные устройства)
+   ========================================= */
+@media (max-width: 480px) {
+    .header { padding-left: 12px; padding-right: 12px; }
+    .header-title-main { font-size: 20px; }
+    .header-subtitle { font-size: 19px; }
+    .back-btn { padding: 9px 12px; font-size: 16px; }
+    .search-container { padding-left: 15px; padding-right: 15px; }
+    #page-main .menu { padding-left: 15px; padding-right: 15px; }
+    .accordion-container { padding-left: 15px; padding-right: 15px; }
+    .list-container { padding-left: 15px; padding-right: 15px; }
+}
 
 /* =========================================
-   12. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
-========================================= */
+   10. СТРАНИЦА ШПАРГАЛКИ
+   ========================================= */
+#page-shpargalki {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
 
-@media (max-width: 480px) {
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 20px 40px;
+}
 
-    .header {
-        padding-left: 12px;
-        padding-right: 12px;
+.list-item-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 15px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    text-align: center;
+}
+
+.list-item-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+#page-shpargalki .list-item-btn.search-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   11. КНОПКА ОЧИСТКИ ПОИСКА (КРЕСТИК)
+   ========================================= */
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#template-search-input, #calculators-search-input, #algorithms-search-input {
+    padding-right: 40px; 
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: pointer;
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.clear-search-btn:active {
+    opacity: 1;
+}
+
+/* =========================================
+   12. СТРАНИЦА КАЛЬКУЛЯТОРОВ (СЕТКА 2 В РЯД)
+   ========================================= */
+#page-calculators {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+.calculators-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 12px;
+    padding: 20px;
+}
+
+.calculator-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px 10px;
+    background-color: var(--btn-sub); 
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    min-height: 80px;
+}
+
+.calculator-btn:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+@media (max-width: 360px) {
+    .calculator-btn {
+        font-size: 15px;
+        padding: 15px 5px;
     }
+}
 
-    .header-title-main {
-        font-size: 20px;
+/* =========================================
+   13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ (ОСТАВЛЕНЫ ДЛЯ СОВМЕСТИМОСТИ)
+   ========================================= */
+.calc-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.calc-title {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+.calc-rows-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.calc-row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel-sub-bg); 
+    padding: 10px 12px;
+    border-radius: 10px;
+    gap: 10px;
+    flex-wrap: wrap; 
+}
+.calc-label {
+    flex: 1 1 100%; 
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+@media (min-width: 400px) {
+    .calc-label {
+        flex: 1 1 50%; 
+        margin-bottom: 0;
     }
+}
+.calc-select-wrapper {
+    flex: 1 1 120px;
+    min-width: 100px;
+}
+.calc-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    font-size: 16px;
+    outline: none;
+}
+.calc-score {
+    flex-shrink: 0;
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--text-color);
+    min-width: 25px;
+    text-align: right;
+}
+.calc-total-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+.calc-total-value {
+    font-size: 20px;
+    color: var(--text-color);
+}
 
-    .header-subtitle {
-        font-size: 17px;
+/* =========================================
+   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА (ФИНАЛЬНАЯ ВЕРСИЯ)
+   ========================================= */
+#page-single-calculator {
+    padding-top: 10px; 
+}
+
+.calc-page-container {
+    padding: 0px 15px 15px; 
+}
+
+#page-single-calculator .calc-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; 
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#page-single-calculator .calc-title {
+    font-size: 20px; 
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-color);
+    line-height: 1.2;
+    margin-bottom: 5px; 
+    margin-top: 0px;
+}
+
+#page-single-calculator .calc-rows-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; 
+}
+
+#page-single-calculator .calc-row-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+#page-single-calculator .calc-label {
+    font-size: 15px; 
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.15;
+    flex: none;
+}
+
+#page-single-calculator .calc-select-wrapper {
+    width: 130px; 
+    flex-shrink: 0;
+}
+
+#page-single-calculator .calc-select {
+    width: 100%;
+    padding: 8px; 
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23222222%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 8px;
+}
+
+#page-single-calculator .calc-score {
+    font-weight: 800;
+    font-size: 18px; 
+    color: var(--text-color);
+    width: 25px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+#page-single-calculator .calc-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    color: var(--text-color);
+    padding: 12px 15px; 
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+#page-single-calculator .calc-total-value {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+@media (max-width: 360px) {
+    #page-single-calculator .calc-row-item {
+        grid-template-columns: 1fr auto;
+        row-gap: 3px;
+        padding: 6px 8px;
     }
-
-    .back-btn {
-        padding: 9px 12px;
+    #page-single-calculator .calc-label {
+        grid-column: 1 / -1;
         font-size: 14px;
     }
-
-    .search-container {
-        padding-left: 15px;
-        padding-right: 15px;
+    #page-single-calculator .calc-select-wrapper {
+        width: 100%;
     }
+}
 
-    #page-main .menu {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
+/* =========================================
+   15. СТИЛИ ДЛЯ РЕЗУЛЬТАТОВ (ДЕТСКИЕ НОРМЫ)
+   ========================================= */
+#page-single-calculator .calc-result-box {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 17px;
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+}
 
-    .accordion-container {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
+#page-single-calculator .result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--panel-border);
+}
 
-    #page-templates .accordion-container {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
+#page-single-calculator .result-row:last-child {
+    border-bottom: none;
+}
 
+#page-single-calculator .result-row span {
+    color: #666; 
+}
+
+body.dark-theme #page-single-calculator .result-row span {
+    color: #aaa;
+}
+
+#page-single-calculator .result-row b {
+    font-weight: 700;
+}
+
+/* =========================================
+   16. СТИЛИ ДЛЯ КАЛЬКУЛЯТОРА ДЕТСКИХ ДОЗ
+   ========================================= */
+.pediatric-search-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#page-single-calculator .pediatric-search-wrapper .search-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.calc-search-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    font-size: 17px;
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    outline: none;
+    width: 100%;
+}
+
+#page-single-calculator #drug-search-input {
+    padding-right: 40px; 
+}
+
+.calc-search-btn {
+    background-color: #e6e6e6;
+    border: none;
+    border-radius: 10px;
+    width: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #f39c12;
+    flex-shrink: 0;
+}
+
+body.dark-theme .calc-search-btn {
+    background-color: #333;
+}
+
+#page-single-calculator #drug-clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--text-color);
+    opacity: 0.5;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    z-index: 10;
+}
+
+#page-single-calculator #drug-clear-btn:active {
+    opacity: 1;
+}
+
+.drug-list-dropdown {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.drug-list-item {
+    padding: 14px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--panel-border);
+    font-size: 17px;
+    color: var(--text-color);
+}
+
+.drug-list-item:last-child {
+    border-bottom: none;
+}
+
+.drug-list-item:hover {
+    background-color: var(--panel-sub-bg);
+}
+
+.med-info-box {
+    background: var(--panel-sub-bg);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+.med-weight-block {
+    margin-bottom: 10px;
+}
+
+.med-result-box {
+    background: var(--panel-sub-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   17. СТИЛИ ДЛЯ ВЫБОРА ПОЛА (ДЕТСКИЕ НОРМЫ)
+   ========================================= */
+.gender-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.gender-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #fff;
+    opacity: 0.6;
+}
+
+.gender-btn.active {
+    opacity: 1;
+    border-color: var(--text-color);
+    box-shadow: 0 0 0 2px var(--bg-color) inset;
+    transform: scale(1.02);
+}
+
+.btn-boy {
+    background-color: #4A90E2;
+}
+
+.btn-girl {
+    background-color: #E24A90;
+}
+
+#page-single-calculator .calc-result-box {
+    font-size: 17px;
+}
+
+#page-single-calculator .result-row {
+    padding: 10px 0;
+}
+
+/* =========================================
+   18. ТОЧЕЧНЫЕ НАСТРОЙКИ ДЛЯ "ДЕТСКИХ НОРМ"
+   ========================================= */
+#page-single-calculator .norm-label {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: var(--text-color);
+}
+
+#page-single-calculator .norm-select {
+    font-size: 18px !important;
+    padding: 8px 10px !important;
+}
+
+#page-single-calculator .custom-norm-row {
+    padding: 15px !important;
+    gap: 12px;
+}
+
+#page-single-calculator .gender-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+#page-single-calculator .gender-btn {
+    flex: 1;
+    padding: 14px;
+    font-size: 17px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.5; 
+    transition: all 0.2s;
+    text-align: center;
+}
+
+#page-single-calculator .gender-btn.active {
+    opacity: 1;
+    border-color: var(--text-color);
+    transform: scale(1.02);
+}
+
+#page-single-calculator .btn-boy {
+    background-color: #4A90E2;
+}
+
+#page-single-calculator .btn-girl {
+    background-color: #E24A90;
+}
+
+/* =========================================
+   19. ПОИСК НА СТРАНИЦЕ КАЛЬКУЛЯТОРОВ
+   ========================================= */
+#page-calculators {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+#page-calculators .calculators-grid {
+    padding: 10px 20px 20px;
+}
+
+#calculators-list .calculator-btn.search-hidden {
+    display: none !important;
+}
+
+#page-calculators .search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#calculators-search-input {
+    padding-right: 40px; 
+}
+
+/* =========================================
+   20. СТИЛИ ДЛЯ СТРАНИЦЫ АЛГОРИТМОВ
+   ========================================= */
+#page-algorithms {
+    padding-top: var(--search-height);
+    min-height: 100%;
+}
+
+#page-algorithms .accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 20px 40px;
+}
+
+#page-algorithms .accordion-header {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: none;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    font-size: 19px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#page-algorithms .accordion-header:active {
+    opacity: 0.9;
+}
+
+#page-algorithms .accordion-header.search-hidden {
+    display: none !important;
+}
+
+/* =========================================
+   22. СТРАНИЦА МКБ-10 (РАЗДЕЛЫ)
+   ========================================= */
+#page-icd10-sections {
+    padding-top: 20px;
+    min-height: 100%;
+}
+
+.icd10-sections-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 20px 40px;
+}
+
+.icd10-section-btn {
+    display: block;
+    width: 100%;
+    padding: 15px 20px;
+    background-color: var(--btn-sub);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.icd10-section-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+/* =========================================
+   23. СТРАНИЦА СПИСКА КОДОВ МКБ-10 (ЗЕЛЕНЫЕ КНОПКИ)
+   ========================================= */
+#page-icd10-list {
+    padding-top: 20px;
+    min-height: 100%;
+}
+
+.icd10-page-title {
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    padding: 0 20px;
+}
+
+.icd10-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 20px 40px;
+}
+
+.icd10-code-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--btn-child);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 15px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.1s, opacity 0.2s;
+    width: 100%;
+}
+
+.icd10-code-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.icd10-code-left {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 65px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    opacity: 0.9;
+    border-right: 1px solid rgba(255,255,255,0.3);
+    padding-right: 10px;
+    margin-right: 15px;
+}
+
+.icd10-code-right {
+    flex-grow: 1;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* =========================================
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
+   ========================================= */
+#page-single-algorithm {
+    padding-top: 10px; 
+    height: calc(100vh - var(--header-height)); 
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.algorithm-page-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Заголовок над таблицей */
+.algorithm-page-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin: 10px 0;
+    flex-shrink: 0;
+}
+
+/* Обертка для таблицы */
+.algorithm-scroll-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto; /* Вертикальный скролл */
+    overflow-x: hidden; /* Горизонтальный скролл выключен */
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+    background-color: var(--panel-bg);
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Таблица */
+.algorithm-table {
+    width: 100%;
+    table-layout: fixed; /* Фиксированная ширина колонок */
+    border-collapse: collapse;
+}
+
+/* Заголовки */
+.algorithm-table th {
+    background-color: #e2e8f0;
+    color: #1a202c;
+    font-weight: 700;
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 2px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+body.dark-theme .algorithm-table th {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+/* Ячейки */
+.algorithm-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-color);
+    vertical-align: top;
+    word-wrap: break-word; /* Перенос длинных слов */
+}
+
+/* Левая колонка (Диагнозы) - ровно 35% */
+.algorithm-table .sticky-col {
+    width: 35%; 
+    background-color: var(--panel-sub-bg);
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    border-right: 2px solid var(--btn-main);
+    /* Принудительный перенос по словам, а не по буквам */
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Заголовок левой колонки выше всех */
+.algorithm-table th.sticky-col {
+    z-index: 15; 
+}
+
+/* Правая колонка (Помощь/Тактика) - ровно 65% */
+.algorithm-table .slidable-head,
+.algorithm-table .slidable-cell {
+    width: 65%;
+}
+
+/* --- Слайды внутри правой колонки --- */
+.swipe-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide-content {
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.2s;
+}
+
+/* 
+   ВАЖНО: Мы не используем display: none. 
+   Вместо этого невидимый слайд занимает место (чтобы задать высоту), 
+   но мы делаем его прозрачным и накладываем поверх друг друга.
+*/
+.slide-content[data-slide="1"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Активный слайд (0 или 1) делаем видимым */
+.slide-content.active-slide {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Переопределяем поведение для активного слайда 1 */
+.slide-content[data-slide="1"].active-slide {
+    position: absolute; 
+    /* Он все еще absolute, чтобы не влиять на высоту, но видим */
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Слайд 0, когда он НЕ активен, тоже должен быть невидимым, но занимать место */
+.slide-content[data-slide="0"]:not(.active-slide) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 
-/* =========================================
-   13. УМЕНЬШЕННАЯ ВЫСОТА ЭКРАНА
-========================================= */
+/* Индикатор свайпа */
+.swipe-indicator-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    background-color: var(--panel-bg);
+    flex-shrink: 0;
+}
 
-@media (max-height: 500px) {
+.swipe-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--panel-border);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
 
-    .modal-content {
-        height: 90vh;
-        height: 90dvh;
-    }
+.swipe-dot.active {
+    background-color: var(--btn-main);
+}
 
-    .modal-scroll-area {
-        padding: 12px;
-    }
-
-    .modal-close-btn {
-        margin: 8px 12px;
-    }
-
+/* Списки */
+.algorithm-table ul {
+    padding-left: 18px;
+    margin: 0;
+}
+.algorithm-table li {
+    margin-bottom: 6px;
 }
