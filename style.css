@@ -109,7 +109,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input, #icd10-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -124,7 +124,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus, #icd10-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -333,7 +333,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input, #calculators-search-input, #algorithms-search-input {
+#template-search-input, #calculators-search-input, #algorithms-search-input, #icd10-search-input {
     padding-right: 40px; 
 }
 
@@ -912,6 +912,7 @@ body.dark-theme .calc-search-btn {
     padding: 10px 20px 40px;
 }
 
+/* Одиночные разделы-заглушки (без контента) */
 #page-algorithms .accordion-header {
     width: 100%;
     border-radius: 12px;
@@ -935,7 +936,40 @@ body.dark-theme .calc-search-btn {
     opacity: 0.9;
 }
 
+/* Разделы с контентом — аккордеон как в шаблонах */
+#page-algorithms .accordion-item {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background-color: var(--panel-bg);
+}
+
+#page-algorithms .accordion-item .accordion-header {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#page-algorithms .accordion-content {
+    display: none;
+    width: 100%;
+    background-color: var(--bg-color);
+    padding: 5px 0 15px;
+}
+
+#page-algorithms .accordion-item.active .accordion-content {
+    display: block;
+}
+
 #page-algorithms .accordion-header.search-hidden {
+    display: none !important;
+}
+
+#page-algorithms .accordion-item.search-hidden {
+    display: none !important;
+}
+
+#page-algorithms .template-btn.search-hidden {
     display: none !important;
 }
 
@@ -943,7 +977,7 @@ body.dark-theme .calc-search-btn {
    22. СТРАНИЦА МКБ-10 (РАЗДЕЛЫ)
    ========================================= */
 #page-icd10-sections {
-    padding-top: 20px;
+    padding-top: var(--search-height);
     min-height: 100%;
 }
 
@@ -974,6 +1008,14 @@ body.dark-theme .calc-search-btn {
 .icd10-section-btn:active {
     transform: scale(0.98);
     opacity: 0.9;
+}
+
+/* Раскрытые совпадения поиска внутри разделов МКБ-10 */
+.icd10-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
 }
 
 /* =========================================
