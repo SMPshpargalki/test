@@ -68,13 +68,36 @@ html, body {
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
 }
 
-.header-left, .header-right { display: flex; align-items: center; flex: 1; min-width: 0; }
+.header-left, .header-right { 
+    display: flex; 
+    align-items: center; 
+    flex-shrink: 0; 
+    min-width: 0; 
+}
 .header-right { justify-content: flex-end; gap: 10px; }
+
 .logo { display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .logo.hidden-logo { display: none; }
 .cross { background-color: #000000; color: red; font-size: 28px; font-weight: bold; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; line-height: 1; }
 body.dark-theme .cross { background-color: #ffffff; }
-.header-title-main { font-size: 26px; font-weight: 800; color: var(--text-color); text-align: center; flex: 2; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.header-title-main { 
+    font-size: 26px; 
+    font-weight: 800; 
+    color: var(--text-color); 
+    text-align: center; 
+    flex: 1 1 auto; 
+    padding: 0 5px; 
+    min-width: 0; 
+    white-space: normal; 
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.2;
+}
+
 .header-subtitle { font-size: 22px; font-weight: 800; color: var(--text-color); white-space: nowrap; }
 .back-btn { background-color: var(--btn-main); color: #ffffff; border: none; border-radius: 8px; padding: 10px 18px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); transition: transform 0.1s, opacity 0.2s; flex-shrink: 0; }
 .back-btn:active { transform: scale(0.95); opacity: 0.8; }
@@ -109,7 +132,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
-#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
+#search-input, #template-search-input, #shpargalki-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
     display: block;
     width: 100%;
     padding: 14px 16px;
@@ -124,7 +147,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     -webkit-appearance: none;
 }
 
-#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus, #icd10-search-input:focus {
+#search-input:focus, #template-search-input:focus, #shpargalki-search-input:focus, #calculators-search-input:focus, #icd10-search-input:focus, #algorithms-search-input:focus, #algorithms-child-search-input:focus {
     border-color: var(--btn-main);
 }
 
@@ -164,7 +187,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   6. СТРАНИЦА ШАБЛОНОВ
+   6. СТРАНИЦА ШАБЛОНОВ (НОЗОЛОГИИ)
    ========================================= */
 #page-templates {
     padding-top: var(--search-height);
@@ -190,6 +213,10 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 /* =========================================
    7. ПОИСК ПО ШАБЛОНАМ
+   Скрытие совпадений поиска — по классам search-hidden.
+   Раскрытие контента аккордеона — по классу active
+   с приоритетом (!important), чтобы правило побеждало
+   и инлайн-стили, и базовое скрытие.
    ========================================= */
 #page-templates .accordion-item.search-hidden {
     display: none !important;
@@ -197,6 +224,39 @@ body.dark-theme .cross { background-color: #ffffff; }
 
 #page-templates .template-btn.search-hidden {
     display: none !important;
+}
+
+#page-templates .accordion-item.active .accordion-content {
+    display: block !important;
+}
+
+.template-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 4px;
+}
+
+.template-search-matches .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
+/* =========================================
+   7.1. СТРАНИЦА СПИСКА ШАБЛОНОВ НОЗОЛОГИИ
+   ========================================= */
+#page-templates-list {
+    padding-top: 20px;
+    min-height: 100%;
+}
+
+#page-templates-list .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
+#page-templates-list .list-container {
+    gap: 8px;
 }
 
 /* =========================================
@@ -349,7 +409,7 @@ body.dark-theme .cross { background-color: #ffffff; }
     width: 100%;
 }
 
-#template-search-input, #calculators-search-input, #algorithms-search-input, #algorithms-child-search-input, #icd10-search-input {
+#template-search-input, #calculators-search-input, #icd10-search-input, #algorithms-search-input, #algorithms-child-search-input {
     padding-right: 40px; 
 }
 
@@ -378,7 +438,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   12. СТРАНИЦА КАЛЬКУЛЯТОРОВ (СЕТКА 2 В РЯД)
+   12. СТРАНИЦА КАЛЬКУЛЯТОРОВ
    ========================================= */
 #page-calculators {
     padding-top: var(--search-height);
@@ -424,7 +484,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ (ОСТАВЛЕНЫ ДЛЯ СОВМЕСТИМОСТИ)
+   13. СТАРЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ
    ========================================= */
 .calc-container {
     display: flex;
@@ -507,7 +567,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОРА (ФИНАЛЬНАЯ ВЕРСИЯ)
+   14. СТРАНИЦА ОТДЕЛЬНОГО КАЛЬКУЛЯТОР
    ========================================= */
 #page-single-calculator {
     padding-top: 10px; 
@@ -628,7 +688,7 @@ body.dark-theme .cross { background-color: #ffffff; }
 }
 
 /* =========================================
-   15. СТИЛИ ДЛЯ РЕЗУЛЬТАТОВ (ДЕТСКИЕ НОРМЫ)
+   15. СТИЛИ ДЛЯ РЕЗУЛЬТАТОВ
    ========================================= */
 #page-single-calculator .calc-result-box {
     background: var(--panel-bg);
@@ -791,7 +851,7 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   17. СТИЛИ ДЛЯ ВЫБОРА ПОЛА (ДЕТСКИЕ НОРМЫ)
+   17. СТИЛИ ДЛЯ ВЫБОРА ПОЛА
    ========================================= */
 .gender-buttons {
     display: flex;
@@ -914,7 +974,7 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ (ВЗРОСЛЫЕ И ДЕТСКИЕ)
+   20. СТИЛИ ДЛЯ СТРАНИЦ АЛГОРИТМОВ
    ========================================= */
 #page-algorithms,
 #page-algorithms-child {
@@ -930,9 +990,9 @@ body.dark-theme .calc-search-btn {
     padding: 10px 20px 40px;
 }
 
-/* Одиночные разделы-заглушки (без контента) */
-#page-algorithms .accordion-header,
-#page-algorithms-child .accordion-header {
+/* Синие кнопки категорий алгоритмов */
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header {
     width: 100%;
     border-radius: 12px;
     box-shadow: var(--shadow);
@@ -951,53 +1011,182 @@ body.dark-theme .calc-search-btn {
     align-items: center;
 }
 
-#page-algorithms .accordion-header:active,
-#page-algorithms-child .accordion-header:active {
+#algorithms-list .accordion-header:active,
+#algorithms-child-list .accordion-header:active {
     opacity: 0.9;
 }
 
-/* Разделы с контентом — аккордеон как в шаблонах */
-#page-algorithms .accordion-item,
-#page-algorithms-child .accordion-item {
+/* =========================================
+   20.1. СТРАНИЦЫ СПИСКОВ АЛГОРИТМОВ
+   ========================================= */
+#page-algorithms-list,
+#page-algorithms-child-list {
+    padding-top: 10px;
+    min-height: 100%;
+}
+
+#page-algorithms-list .list-container,
+#page-algorithms-child-list .list-container {
+    gap: 8px;
+}
+
+#page-algorithms-list .template-btn,
+#page-algorithms-child-list .template-btn {
     width: 100%;
-    border-radius: 12px;
+    margin: 0;
+}
+
+/* =========================================
+   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
+   ========================================= */
+#page-single-algorithm {
+    padding-top: 10px; 
+    height: calc(100vh - var(--header-height)); 
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    box-shadow: var(--shadow);
+}
+
+.algorithm-page-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.algorithm-page-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin: 10px 0;
+    flex-shrink: 0;
+}
+
+.algorithm-scroll-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto; 
+    overflow-x: hidden; 
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
     background-color: var(--panel-bg);
+    -webkit-overflow-scrolling: touch;
 }
 
-#page-algorithms .accordion-item .accordion-header,
-#page-algorithms-child .accordion-item .accordion-header {
-    border-radius: 0;
-    box-shadow: none;
-}
-
-#page-algorithms .accordion-content,
-#page-algorithms-child .accordion-content {
-    display: none;
+.algorithm-table {
     width: 100%;
-    background-color: var(--bg-color);
-    padding: 5px 0 15px;
+    table-layout: fixed; 
+    border-collapse: collapse;
 }
 
-#page-algorithms .accordion-item.active .accordion-content,
-#page-algorithms-child .accordion-item.active .accordion-content {
-    display: block;
+.algorithm-table th {
+    background-color: #e2e8f0;
+    color: #1a202c;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 2px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-#page-algorithms .accordion-header.search-hidden,
-#page-algorithms-child .accordion-header.search-hidden {
-    display: none !important;
+body.dark-theme .algorithm-table th {
+    background-color: #2d3748;
+    color: #e2e8f0;
 }
 
-#page-algorithms .accordion-item.search-hidden,
-#page-algorithms-child .accordion-item.search-hidden {
-    display: none !important;
+.algorithm-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--panel-border);
+    border-right: 1px solid var(--panel-border);
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--text-color);
+    vertical-align: top;
+    word-wrap: break-word; 
 }
 
-#page-algorithms .template-btn.search-hidden,
-#page-algorithms-child .template-btn.search-hidden {
-    display: none !important;
+.algorithm-table .sticky-col {
+    width: 35%; 
+    background-color: var(--panel-sub-bg); 
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    border-right: 2px solid var(--btn-main);
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.algorithm-table th.sticky-col {
+    z-index: 15; 
+    background-color: #e2e8f0; 
+    color: #1a202c;            
+}
+
+body.dark-theme .algorithm-table th.sticky-col {
+    background-color: #2d3748; 
+    color: #e2e8f0;
+}
+
+.algorithm-table .slidable-head,
+.algorithm-table .slidable-cell {
+    width: 65%;
+}
+
+.swipe-container {
+    display: grid;          
+    width: 100%;
+}
+
+.slide-content {
+    grid-area: 1 / 1;       
+    width: 100%;
+    transition: opacity 0.2s;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.slide-content.active-slide {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.swipe-indicator-container {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    background-color: var(--panel-bg);
+    flex-shrink: 0;
+}
+
+.swipe-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--panel-border);
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.swipe-dot.active {
+    background-color: var(--btn-main);
+}
+
+.algorithm-table ul {
+    padding-left: 18px;
+    margin: 0;
+}
+.algorithm-table li {
+    margin-bottom: 6px;
+    font-size: 12px;   
 }
 
 /* =========================================
@@ -1037,7 +1226,6 @@ body.dark-theme .calc-search-btn {
     opacity: 0.9;
 }
 
-/* Раскрытые совпадения поиска внутри разделов МКБ-10 */
 .icd10-search-matches {
     display: flex;
     flex-direction: column;
@@ -1046,7 +1234,7 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   23. СТРАНИЦА СПИСКА КОДОВ МКБ-10 (ЗЕЛЕНЫЕ КНОПКИ)
+   23. СТРАНИЦА СПИСКА КОДОВ МКБ-10
    ========================================= */
 #page-icd10-list {
     padding-top: 20px;
@@ -1113,166 +1301,7 @@ body.dark-theme .calc-search-btn {
 }
 
 /* =========================================
-   21. СТРАНИЦА ОТДЕЛЬНОГО АЛГОРИТМА (ТАБЛИЦА)
-   ========================================= */
-#page-single-algorithm {
-    padding-top: 10px; 
-    height: calc(100vh - var(--header-height)); 
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.algorithm-page-container {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* Заголовок над таблицей */
-.algorithm-page-title {
-    font-size: 18px;
-    font-weight: 700;
-    text-align: center;
-    color: var(--text-color);
-    margin: 10px 0;
-    flex-shrink: 0;
-}
-
-/* Обертка для таблицы */
-.algorithm-scroll-wrapper {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto; /* Вертикальный скролл */
-    overflow-x: hidden; /* Горизонтальный скролл выключен */
-    border-top: 1px solid var(--panel-border);
-    border-bottom: 1px solid var(--panel-border);
-    background-color: var(--panel-bg);
-    -webkit-overflow-scrolling: touch;
-}
-
-/* Таблица */
-.algorithm-table {
-    width: 100%;
-    table-layout: fixed; /* Фиксированная ширина колонок */
-    border-collapse: collapse;
-}
-
-/* Заголовки */
-.algorithm-table th {
-    background-color: #e2e8f0;
-    color: #1a202c;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 10px 8px;
-    text-align: left;
-    border-bottom: 2px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-body.dark-theme .algorithm-table th {
-    background-color: #2d3748;
-    color: #e2e8f0;
-}
-
-/* Ячейки */
-.algorithm-table td {
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--panel-border);
-    border-right: 1px solid var(--panel-border);
-    font-size: 12px;
-    line-height: 1.35;
-    color: var(--text-color);
-    vertical-align: top;
-    word-wrap: break-word; /* Перенос длинных слов */
-}
-
-/* Левая колонка (Диагнозы) - ровно 35% */
-.algorithm-table .sticky-col {
-    width: 35%; 
-    background-color: var(--panel-sub-bg);
-    position: sticky;
-    left: 0;
-    z-index: 5;
-    border-right: 2px solid var(--btn-main);
-    /* Принудительный перенос по словам, а не по буквам */
-    word-break: normal;
-    overflow-wrap: break-word;
-}
-
-/* Заголовок левой колонки выше всех */
-.algorithm-table th.sticky-col {
-    z-index: 15; 
-}
-
-/* Правая колонка (Помощь/Тактика) - ровно 65% */
-.algorithm-table .slidable-head,
-.algorithm-table .slidable-cell {
-    width: 65%;
-}
-
-/* --- Слайды внутри правой колонки --- */
-.swipe-container {
-    display: grid;          /* оба слайда лежат в одной ячейке грида */
-    width: 100%;
-}
-
-.slide-content {
-    grid-area: 1 / 1;       /* занимают одно и то же место,
-                               высота строки = max(help, taktika) */
-    width: 100%;
-    transition: opacity 0.2s;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.slide-content.active-slide {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* Индикатор свайпа */
-.swipe-indicator-container {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 0;
-    background-color: var(--panel-bg);
-    flex-shrink: 0;
-}
-
-.swipe-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--panel-border);
-    transition: background-color 0.2s;
-    cursor: pointer;
-}
-
-.swipe-dot.active {
-    background-color: var(--btn-main);
-}
-
-/* Списки */
-.algorithm-table ul {
-    padding-left: 18px;
-    margin: 0;
-}
-.algorithm-table li {
-    margin-bottom: 6px;
-    font-size: 12px;   /* чтобы пункты списков не откатывались к унаследованному размеру */
-}
-
-/* =========================================
-   24. АККОРДЕОН XIX НА СТРАНИЦЕ РАЗДЕЛОВ МКБ-10
+   24. АККОРДЕОН XIX
    ========================================= */
 .icd10-sections-grid .accordion-item {
     border-radius: 12px;
@@ -1294,7 +1323,6 @@ body.dark-theme .algorithm-table th {
     background-color: var(--bg-color);
 }
 
-/* Вложенные кнопки подраздела XIX — темнее, чтобы выделялись */
 .icd10-sub-btn {
     margin: 8px 0;
     background-color: #2f6b9a;
@@ -1304,11 +1332,59 @@ body.dark-theme .icd10-sub-btn {
     background-color: #4a78ab;
 }
 
-/* Аккордеон XIX всегда раскрыт */
 .icd10-accordion-item .accordion-content {
     display: block !important;
 }
 
 .icd10-accordion-item.search-hidden {
     display: none !important;
+}
+
+/* =========================================
+   25. ПЕРЕНОС ТЕКСТА В ШАПКЕ НА СТРАНИЦАХ СПИСКОВ АЛГОРИТМОВ
+   ========================================= */
+body:has(#page-algorithms-list[style*="display: block"]) .header-title-main,
+body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-main {
+    font-size: 20px !important; 
+    line-height: 1.2;
+    white-space: normal !important; 
+    text-overflow: clip;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding: 0 2px; 
+    text-align: center;
+}
+
+/* =========================================
+   26. ПОИСК ПО АЛГОРИТМАМ (СТИЛИ СОВПАДЕНИЙ)
+   ========================================= */
+.algorithm-search-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 0 4px 0;
+}
+
+.algorithm-search-matches .template-btn {
+    width: 100%;
+    margin: 0;
+}
+
+/* =========================================
+   27. КОНТЕЙНЕР НОЗОЛОГИИ НА СТРАНИЦЕ СПИСКА АЛГОРИТМОВ
+   Контейнер с зелеными кнопками переносится сюда из хранилища,
+   поэтому задаем ему раскладку и отступы вручную
+   (у .template-btn здесь margin: 0 по секции 20.1).
+   !important — страховка на случай инлайн-стилей display от JS
+   ========================================= */
+#algorithms-list-content > .accordion-content,
+#algorithms-child-list-content > .accordion-content {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    background-color: transparent;
+    padding: 10px 0 0;
 }
