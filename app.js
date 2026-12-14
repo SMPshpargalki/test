@@ -74,6 +74,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
 
+    // Таймер дебаунса главного поиска объявлен заранее: showMainPage
+    // вызывает runGlobalSearch, а весь блок DOMContentLoaded к моменту
+    // вызовов из обработчиков уже выполнен, так что обращения безопасны
+    let globalSearchTimer = null;
+
     // =========================================
     // 1.1. ПОДРАЗДЕЛЫ МКБ-10 ВТОРОГО УРОВНЯ
     // Кнопка с data-sub открывает страницу со своими синими подразделами,
@@ -193,9 +198,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
     // Хранилище позиций скролла для возврата назад
-    // Ключи: 'icd10-sections', 'icd10-sublist-<subId>',
+    // Ключи: 'main', 'icd10-sections', 'icd10-sublist-<subId>',
     // 'algorithms-list-<type>-<nosology>', 'algorithms', 'algorithms-child',
-    // 'templates', 'templates-list', 'apps' и т.п.
+    // 'templates', 'templates-list', 'apps', 'shpargalki' и т.п.
     const scrollPositions = {};
 
     // Текущая позиция скролла: скроллится контейнер .app-content
@@ -247,7 +252,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 4. ПЕРЕХОД НА СТРАНИЦЫ
     // =========================================
-    function showMainPage() {
+    // restoreScroll = true — вернуться на сохраненную позицию результатов
+    // поиска (системная "назад"), false или без аргумента — показать с начала
+    function showMainPage(restoreScroll) {
         hideAllPages();
         if (pageMain) pageMain.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'СМП Шпаргалки';
@@ -255,9 +262,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'none';
         if (headerLogo) headerLogo.style.display = '';
         if (themeToggle) themeToggle.style.display = '';
-        resetPageScroll();
-        // Если в поле поиска остался запрос — пересчитываем результаты
-        if (searchInput && searchInput.value.trim() !== '') runGlobalSearch();
+
+        // Если в поле поиска остался запрос — пересобираем результаты.
+        // Таймер дебаунса сбрасываем: рендер нужен синхронно,
+        // до восстановления скролла
+        const hadQuery = searchInput && searchInput.value.trim() !== '';
+        if (hadQuery) {
+            if (globalSearchTimer) clearTimeout(globalSearchTimer);
+            runGlobalSearch();
+        }
+
+        // Восстановление — после пересборки, иначе высота результатов нулевая
+        if (restoreScroll && hadQuery && typeof scrollPositions['main'] === 'number') {
+            setScrollTop(scrollPositions['main']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     // restoreScroll = true — вернуться на сохраненную позицию
@@ -280,7 +300,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function showShpargalkiPage() {
+    // restoreScroll = true — вернуться на сохраненную позицию
+    // (системная "назад" из документа шпаргалки), false — показать с начала
+    function showShpargalkiPage(restoreScroll) {
         hideAllPages();
         if (pageShpargalki) pageShpargalki.style.display = 'block';
         if (headerTitle) headerTitle.textContent = 'Шпаргалки';
@@ -288,7 +310,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (backBtn) backBtn.style.display = 'block';
         if (headerLogo) headerLogo.style.display = 'none';
         if (themeToggle) themeToggle.style.display = 'none';
-        resetPageScroll();
+        if (shpargalkiSearchInput) filterShpargalki();
+        if (restoreScroll && typeof scrollPositions['shpargalki'] === 'number') {
+            setScrollTop(scrollPositions['shpargalki']);
+        } else {
+            resetPageScroll();
+        }
     }
 
     function showCalculatorsPage() {
@@ -361,14 +388,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function hideAllPages() {
+        // ПАМЯТЬ СКРОЛЛА ГЛАВНОГО МЕНЮ: если открыт глобальный поиск,
+        // запоминаем позицию результатов, чтобы вернуться на то же место
+        if (pageMain && pageMain.style.display === 'block' &&
+            searchInput && searchInput.value.trim() !== '') {
+            scrollPositions['main'] = getScrollTop();
+        }
+
         // ПАМЯТЬ СКРОЛЛА: перед скрытием запоминаем позицию страниц
-        // алгоритмов, шаблонов и приложений, чтобы вернуться на то же место
+        // алгоритмов, шаблонов, приложений и шпаргалок, чтобы вернуться
+        // на то же место
         const scrollKeys = {
             'algorithms': 'page-algorithms',
             'algorithms-child': 'page-algorithms-child',
             'templates': 'page-templates',
             'templates-list': 'page-templates-list',
-            'apps': 'page-apps'
+            'apps': 'page-apps',
+            'shpargalki': 'page-shpargalki'
         };
         Object.keys(scrollKeys).forEach(key => {
             const el = document.getElementById(scrollKeys[key]);
@@ -392,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pageSingleCalculator) pageSingleCalculator.style.display = 'none';
         if (pageSingleAlgorithm) pageSingleAlgorithm.style.display = 'none';
 
-        // Страница документа приложения создается динамически —
+        // Страница документа приложения или шпаргалки создается динамически —
         // скрываем при любом переходе, если открыта
         const pageAppDocEl = document.getElementById('page-app-doc');
         if (pageAppDocEl) pageAppDocEl.style.display = 'none';
@@ -1303,6 +1339,60 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // =========================================
+    // 6.3. ШПАРГАЛКИ: СТРАНИЦА ДОКУМЕНТА
+    // Открывается на той же #page-app-doc, что и документы приложений.
+    // Контент — свободный HTML из поля modal (текст, картинки, видео).
+    // Переносы строк превращаются в <br> — абзацы не сливаются.
+    // Картинки оборачиваются в зум-контейнеры, как схемы в приложениях:
+    // вписано целиком, пинч до 4х, двойной тап — возврат к обзору.
+    // =========================================
+    window.openShpargalkaDocPage = function (item) {
+        const page = ensureAppDocPage();
+        if (!page) return;
+
+        // hideAllPages сам сохранит позицию скролла списка шпаргалок
+        hideAllPages();
+
+        // Переносы строк в тексте — в <br>, иначе абзацы сливаются
+        const content = (item.modal || '').replace(/\n/g, '<br>');
+
+        let html = '<div class="app-doc-container">';
+        if (item.docTitle) html += `<div class="doc-title">${item.docTitle}</div>`;
+        html += content;
+        html += '</div>';
+
+        page.innerHTML = html;
+
+        // Картинки шпаргалки — в зум-контейнеры, как схемы в приложениях.
+        // Видео не трогаем: оно играет в обычном потоке на всю ширину
+        page.querySelectorAll('.app-doc-container img').forEach(img => {
+            if (img.closest('.zoom-table-wrap')) return;
+            const wrap = document.createElement('div');
+            wrap.className = 'zoom-table-wrap';
+            const inner = document.createElement('div');
+            inner.className = 'zoom-img-inner';
+            img.replaceWith(wrap);
+            wrap.appendChild(inner);
+            inner.appendChild(img);
+        });
+
+        if (headerTitle) headerTitle.textContent = item.text;
+        if (headerSubtitle) headerSubtitle.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'block';
+        if (headerLogo) headerLogo.style.display = 'none';
+        if (themeToggle) themeToggle.style.display = 'none';
+
+        resetPageScroll();
+        page.style.display = 'block';
+
+        // Зум: инициализируем после показа страницы,
+        // иначе ширина контейнера нулевая
+        page.querySelectorAll('.zoom-table-wrap').forEach(initAppZoom);
+
+        history.pushState({ page: 'shpargalki-doc' }, '', '#shpargalki-doc');
+    };
+
+    // =========================================
     // 7. КНОПКИ МЕНЮ
     // =========================================
     if (templatesMenuBtn) templatesMenuBtn.addEventListener('click', () => window.goToTemplates());
@@ -1403,7 +1493,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     const globalSearchResults = document.getElementById('global-search-results');
     const mainMenu = document.getElementById('menu');
-    let globalSearchTimer = null;
 
     // Сбор совпадений из всех разделов
     function collectGlobalResults(searchValue) {
@@ -1502,6 +1591,8 @@ document.addEventListener('DOMContentLoaded', () => {
             globalSearchResults.style.display = 'none';
             globalSearchResults.innerHTML = '';
         }
+        // Меню показываем с начала, а не на прокрученной позиции
+        resetPageScroll();
     }
 
     function renderGlobalResults(res) {
@@ -1617,12 +1708,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchValue === '') {
             mainMenu.style.display = '';
             globalSearchResults.style.display = 'none';
+            resetPageScroll();
             return;
         }
         const res = collectGlobalResults(searchValue);
         renderGlobalResults(res);
         mainMenu.style.display = 'none';
         globalSearchResults.style.display = 'flex';
+        // Результаты всегда показываем с начала: иначе остается позиция
+        // прокрутки меню и верх результатов прячется под полем поиска.
+        // Конфликта с восстановлением из showMainPage(true) нет:
+        // сброс срабатывает первым, затем setScrollTop ставит сохраненную позицию
+        resetPageScroll();
     }
 
     if (searchInput) {
@@ -1984,8 +2081,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 showAlgorithmsPage(true);
             } else {
                 // Алгоритм открыт из глобального поиска — возвращаемся в меню
-                // (запрос и результаты восстановятся в showMainPage)
-                showMainPage();
+                // (запрос, результаты и позиция восстановятся в showMainPage)
+                showMainPage(true);
             }
             return;
         }
@@ -1998,11 +2095,24 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Возврат из документа приложения — к списку приложений
-        // с восстановленной позицией скролла
+        // Возврат из документа приложения или шпаргалки —
+        // к соответствующему списку с восстановленной позицией скролла
         const pageAppDoc = document.getElementById('page-app-doc');
         if (pageAppDoc && pageAppDoc.style.display === 'block') {
-            showAppsPage(true);
+            // Останавливаем видео, если оно играло (шпаргалка с видео)
+            const v = pageAppDoc.querySelector('video');
+            if (v) v.pause();
+
+            const st = history.state || {};
+            if (st.page === 'shpargalki') {
+                showShpargalkiPage(true);
+            } else if (st.page === 'apps') {
+                showAppsPage(true);
+            } else {
+                // Документ открыт из глобального поиска — возвращаемся в меню,
+                // запрос, результаты и позиция восстановятся в showMainPage
+                showMainPage(true);
+            }
             return;
         }
 
