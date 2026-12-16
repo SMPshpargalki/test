@@ -17,8 +17,9 @@
     <!-- ШАПКА (Fixed) -->
     <header class="header">
         <div class="header-left">
-            <div class="logo" id="header-logo">
-                <span class="cross">✚</span>
+            <div class="logo" id="header-logo" title="Нажмите, чтобы выбрать картинку">
+                <span class="cross" id="logo-cross">✚</span>
+                <img id="logo-img" class="logo-img" src="" alt="Логотип" style="display: none;">
             </div>
             <button class="back-btn" id="back-btn" type="button" style="display: none;">Назад</button>
         </div>
@@ -338,6 +339,21 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО ВЫБОРА ЛОГОТИПА -->
+    <div id="logo-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="logo-modal-title">
+        <div class="modal-content">
+            <div class="modal-scroll-area">
+                <h2 id="logo-modal-title" class="modal-header">Выбор логотипа</h2>
+                <div id="logo-modal-body" class="modal-body-text">
+                    <p style="margin-bottom: 12px;">Выберите картинку для логотипа в шапке:</p>
+                    <div id="logo-choices" class="logo-choices"></div>
+                    <input type="file" id="logo-file-input" accept="image/*" style="margin-top: 12px;">
+                </div>
+            </div>
+            <button class="modal-close-btn" type="button" id="logo-modal-close">Закрыть</button>
+        </div>
+    </div>
+
     <!-- СКРИПТЫ ШАБЛОНОВ -->
     <script src="Шаблоны/Акушерство.js"></script>
     <script src="Шаблоны/Анестезиология.js"></script>
@@ -409,6 +425,9 @@
     <script src="Алгоритмы/ДетТравматология.js"></script>
     <script src="Алгоритмы/ДетУрология.js"></script>
     <script src="Алгоритмы/ДетХирургия.js"></script>
+
+    <!-- Скрипт логотипа (угол в шапке) -->
+    <script src="Скрипты/Угол.js"></script>
 
     <script src="app.js"></script>
 </body>
