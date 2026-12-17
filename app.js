@@ -34,12 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageAlgorithms = document.getElementById('page-algorithms');
     const pageAlgorithmsChild = document.getElementById('page-algorithms-child');
 
-    // Приложения к алгоритмам (кнопки строятся из AppsData,
-    // Скрипты/Приложения.js — файл только с данными)
+    // Приложения к алгоритмам
     const pageApps = document.getElementById('page-apps');
     const appsList = document.getElementById('apps-list');
 
-    // Страницы списков алгоритмов нозологии (по образцу МКБ-10)
+    // Страницы списков алгоритмов нозологии
     const pageAlgorithmsList = document.getElementById('page-algorithms-list');
     const pageAlgorithmsChildList = document.getElementById('page-algorithms-child-list');
     const algorithmsListContent = document.getElementById('algorithms-list-content');
@@ -74,9 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
 
-    // Таймер дебаунса главного поиска объявлен заранее: showMainPage
-    // вызывает runGlobalSearch, а весь блок DOMContentLoaded к моменту
-    // вызовов из обработчиков уже выполнен, так что обращения безопасны
     let globalSearchTimer = null;
 
     // =========================================
@@ -130,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
     };
 
-    // Текущий открытый подраздел второго уровня (для правильного возврата назад)
     let currentIcd10SubList = null;
 
     // =========================================
@@ -390,6 +385,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const pageAppDocEl = document.getElementById('page-app-doc');
         if (pageAppDocEl) pageAppDocEl.style.display = 'none';
 
+        const pageInstallEl = document.getElementById('page-install');
+        if (pageInstallEl) pageInstallEl.style.display = 'none';
+
         document.documentElement.classList.remove('main-menu-no-scroll');
     }
 
@@ -545,7 +543,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openTemplatesList = function (nosology, fromHistory) {
         if (!pageTemplatesList || !templatesListContent) return;
 
-        // Сохраняем позицию страницы синих кнопок перед уходом
         if (pageTemplates && pageTemplates.style.display === 'block') {
             scrollPositions['templates'] = getScrollTop();
         }
@@ -843,7 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================
     // 6.1. ОТКРЫТИЕ АЛГОРИТМА (ТАБЛИЦА С КАРУСЕЛЬЮ)
     // =========================================
-    window.openAlgorithmPage = function (title, rows, nosology, pageType) {
+    window.openAlgorithmPage = function (title, rows, nosology, pageType, note) {
         if (history.state && (history.state.page === 'algorithms-list' || history.state.page === 'algorithms-child-list')) {
             scrollPositions['algorithms-list-' + history.state.type + '-' + history.state.nosology] = getScrollTop();
         }
@@ -895,6 +892,14 @@ document.addEventListener('DOMContentLoaded', () => {
             html += `
                         </tbody>
                     </table>
+                `;
+
+            // Примечание внутри скролл-обёртки, под таблицей, изначально скрыто
+            if (note) {
+                html += `<div class="algorithm-note" id="algorithm-note" style="display: none;">${note.replace(/\n/g, '<br>')}</div>`;
+            }
+
+            html += `
                 </div>
 
                 <div class="swipe-indicator-container">
@@ -909,10 +914,38 @@ document.addEventListener('DOMContentLoaded', () => {
             const dots = algorithmRenderContainer.querySelectorAll('.swipe-dot');
             const slideContents = algorithmRenderContainer.querySelectorAll('.slide-content');
             const scrollWrapper = algorithmRenderContainer.querySelector('.algorithm-scroll-wrapper');
+            const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
 
             let touchStartX = 0;
             let touchStartY = 0;
             let currentSlide = 0;
+
+            // Показ примечания при прокрутке таблицы до конца.
+            // Показываем один раз и больше не скрываем — иначе из-за
+            // изменения высоты контейнера начинаются прыжки.
+            if (noteEl) {
+                let noteShown = false;
+
+                const checkNoteVisibility = () => {
+                    if (noteShown) return;
+
+                    // Если таблица уже помещается целиком (короткая) —
+                    // показываем примечание сразу
+                    const fitsWithoutScroll = scrollWrapper.scrollHeight <= scrollWrapper.clientHeight + 1;
+                    const atBottom = scrollWrapper.scrollTop + scrollWrapper.clientHeight >= scrollWrapper.scrollHeight - 10;
+
+                    if (atBottom || fitsWithoutScroll) {
+                        noteShown = true;
+                        noteEl.style.display = 'block';
+                        requestAnimationFrame(() => {
+                            scrollWrapper.scrollTop = scrollWrapper.scrollHeight;
+                        });
+                    }
+                };
+
+                scrollWrapper.addEventListener('scroll', checkNoteVisibility, { passive: true });
+                setTimeout(checkNoteVisibility, 50);
+            }
 
             function updateSlide(index) {
                 currentSlide = index;
@@ -1254,15 +1287,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // =========================================
     // 6.4. ШАБЛОНЫ: СТРАНИЦА ДОКУМЕНТА
-    // Шаблон открывается на той же #page-app-doc, что и шпаргалки.
-    // Контент берётся из item.modal (или item.content).
-    // Переносы строк превращаются в <br>, картинки — в зум-контейнеры.
     // =========================================
     window.openTemplateDocPage = function (item) {
         const page = ensureAppDocPage();
         if (!page) return;
 
-        // hideAllPages сам сохранит позицию скролла списка шаблонов
         hideAllPages();
 
         const rawContent = item.modal || item.content || '';
@@ -1275,7 +1304,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         page.innerHTML = html;
 
-        // Картинки шаблона — в зум-контейнеры, как схемы в приложениях
         page.querySelectorAll('.app-doc-container img').forEach(img => {
             if (img.closest('.zoom-table-wrap')) return;
             const wrap = document.createElement('div');
@@ -1296,7 +1324,6 @@ document.addEventListener('DOMContentLoaded', () => {
         resetPageScroll();
         page.style.display = 'block';
 
-        // Зум: инициализируем после показа страницы
         page.querySelectorAll('.zoom-table-wrap').forEach(initAppZoom);
 
         history.pushState({ page: 'templates-doc' }, '', '#templates-doc');
@@ -1313,7 +1340,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (algorithmsChildMenuBtn) algorithmsChildMenuBtn.addEventListener('click', () => window.goToAlgorithmsChild());
     if (icd10MenuBtn) icd10MenuBtn.addEventListener('click', () => window.goToIcd10Sections());
 
-    // Кнопки приложений к алгоритмам: строятся из AppsData
     if (appsList) {
         if (typeof AppsData === 'undefined') {
             console.error('[Приложения] AppsData не найден. Подключите Скрипты/Приложения.js ДО app.js.');
@@ -1352,12 +1378,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Синие кнопки шаблонов — переход на страницу списка нозологии
     document.querySelectorAll('#templates-list [data-tpl-nosology]').forEach(btn => {
         btn.addEventListener('click', () => window.openTemplatesList(btn.getAttribute('data-tpl-nosology')));
     });
 
-    // Синие кнопки алгоритмов — переход на страницу списка нозологии
     document.querySelectorAll('#page-algorithms [data-alg-nosology]').forEach(btn => {
         btn.addEventListener('click', () => window.openAlgorithmsList('adult', btn.getAttribute('data-alg-nosology')));
     });
@@ -1613,7 +1637,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Поиск по шаблонам
     function filterTemplates() {
         if (!templateSearchInput) return;
         const searchValue = templateSearchInput.value.trim().toLowerCase();
@@ -1931,8 +1954,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Возврат из документа приложения, шпаргалки или шаблона —
-        // к соответствующему списку с восстановленной позицией скролла
         const pageAppDoc = document.getElementById('page-app-doc');
         if (pageAppDoc && pageAppDoc.style.display === 'block') {
             const v = pageAppDoc.querySelector('video');
@@ -1944,7 +1965,6 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (st.page === 'apps') {
                 showAppsPage(true);
             } else if (st.page === 'templates-list' || st.page === 'templates') {
-                // Возврат к списку шаблонов нозологии
                 if (st.nosology) {
                     window.openTemplatesList(st.nosology, true);
                 } else {
