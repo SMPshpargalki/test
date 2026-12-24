@@ -1770,3 +1770,28 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     border-top: 1px solid var(--panel-border);
     box-sizing: border-box;
 }
+
+/* =========================================
+   35. КРОСС-ССЫЛКИ «См. алгоритм …» В ТАБЛИЦЕ АЛГОРИТМА
+   ========================================= */
+.alg-ref {
+    color: #e63946;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    font-weight: 500;
+}
+
+.alg-ref:active {
+    color: #b02a37;
+}
+
+body.dark-theme .alg-ref {
+    color: #ff6b78;
+}
+
+body.dark-theme .alg-ref:active {
+    color: #ff9aa3;
+}
