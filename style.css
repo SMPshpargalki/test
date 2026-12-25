@@ -17,9 +17,9 @@
     --panel-border: #cccccc;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 
-    --btn-main: #e63946;
-    --btn-sub: #4682B4;
-    --btn-child: #4CAF50;
+    --btn-main: #C62828;
+    --btn-sub: #3A6EA5; /* изменено: темнее */
+    --btn-child: #2E7D32; /* изменено: тёмно-зелёный */
     --btn-text: #ffffff;
 
     --header-height: 70px;
@@ -34,9 +34,9 @@ body.dark-theme {
     --panel-border: #333333;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 
-    --btn-main: #e63946;
-    --btn-sub: #5b8cc7;
-    --btn-child: #66d179;
+    --btn-main: #D32F2F;
+    --btn-sub: #4A7AB5; /* изменено: темнее */
+    --btn-child: #3C8A48; /* изменено: тёмно-зелёный для тёмной темы */
     --btn-text: #ffffff;
 }
 
@@ -1433,29 +1433,37 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     padding: 16px 15px;
 }
 
+/* Обёртка переключателя — убираем красный фон, он будет у половинок */
 .alg-toggle-btn {
     padding: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
 }
 
 .alg-toggle {
     display: flex;
     width: 100%;
+    gap: 4px; /* небольшой зазор, чтобы было видно, что это две кнопки */
 }
 
+/* Каждая половина — сама по себе красная кнопка */
 .alg-toggle-part {
     flex: 1;
     padding: 20px 8px;
-    font-size: 17px;
-    font-weight: 500;
+    font-size: 18px;
+    font-weight: 700;
     text-align: center;
-    opacity: 0.6;
     cursor: pointer;
     transition: opacity 0.2s, background 0.2s;
+    background-color: var(--btn-main);
+    color: var(--btn-text);
+    border-radius: 14px;
+    opacity: 0.35;            /* неактивная — прозрачная */
 }
 
 .alg-toggle-part.active {
-    opacity: 1;
-    background: rgba(0, 0, 0, 0.18);
+    opacity: 1;               /* активная — полностью видна */
+    background-color: var(--btn-main);
 }
 
 /* =========================================
@@ -1795,3 +1803,83 @@ body.dark-theme .alg-ref {
 body.dark-theme .alg-ref:active {
     color: #ff9aa3;
 }
+
+/* =========================================
+   36. ЖИРНЫЙ ШРИФТ НА КНОПКАХ
+   ========================================= */
+.menu-btn,
+.accordion-header,
+.template-btn,
+.list-item-btn,
+.calculator-btn,
+.icd10-section-btn,
+.icd10-code-btn,
+.icd10-code-right,
+.install-copy-btn,
+.back-btn,
+.modal-close-btn,
+.alg-toggle-part,
+#templates-list .accordion-header,
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header {
+    font-weight: 700;
+}
+
+/* =========================================
+   37. РАЗМЕР ШРИФТА НА КНОПКАХ
+   ========================================= */
+.menu-btn { font-size: 20px; }
+.menu-btn-half { font-size: 18px; }
+.accordion-header,
+#templates-list .accordion-header,
+#algorithms-list .accordion-header,
+#algorithms-child-list .accordion-header { font-size: 20px; }
+.template-btn { font-size: 19px; }
+.list-item-btn { font-size: 19px; }
+.calculator-btn { font-size: 17px; }
+.icd10-section-btn { font-size: 17px; }
+.icd10-code-right { font-size: 16px; }
+.icd10-code-left { font-size: 14px; }
+.install-copy-btn { font-size: 19px; }
+.back-btn { font-size: 17px; }
+.modal-close-btn { font-size: 19px; }
+.alg-toggle-part { font-size: 18px; }
+
+/* =========================================
+   38. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
+   ========================================= */
+.algorithm-zoom-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* Не ограничиваем touch-action: даём системе скроллить вертикально,
+       а pinch ловим в JS только при двух пальцах */
+}
+
+.algorithm-scroll-wrapper {
+    --alg-font-size: 12px; /* база; JS меняет это значение при pinch */
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    height: 100%;
+}
+
+/* Размер шрифта берём из переменной — растёт только текст ячеек */
+.algorithm-table td,
+.algorithm-table li,
+.algorithm-table .slide-content,
+.algorithm-table .algorithm-note {
+    font-size: var(--alg-font-size, 12px);
+}
+
+/* Заголовок таблицы (шапка) не масштабируется — оставляем как есть */
+.algorithm-table th {
+    font-size: 13px;
+}
+
+/* Внутренние отступы ячеек — как в исходнике */
+.algorithm-table td {
+    padding: 10px 8px;
+}
+
