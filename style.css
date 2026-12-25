@@ -18,8 +18,8 @@
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 
     --btn-main: #C62828;
-    --btn-sub: #3A6EA5; /* изменено: темнее */
-    --btn-child: #2E7D32; /* изменено: тёмно-зелёный */
+    --btn-sub: #3A6EA5;
+    --btn-child: #2E7D32;
     --btn-text: #ffffff;
 
     --header-height: 70px;
@@ -33,11 +33,7 @@ body.dark-theme {
     --panel-sub-bg: #242424;
     --panel-border: #333333;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-
-    --btn-main: #D32F2F;
-    --btn-sub: #4A7AB5; /* изменено: темнее */
-    --btn-child: #3C8A48; /* изменено: тёмно-зелёный для тёмной темы */
-    --btn-text: #ffffff;
+    /* Цвета кнопок и текста кнопок управляются через Настройка.js и НЕ переопределяются темой */
 }
 
 html, body {
@@ -1433,7 +1429,6 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     padding: 16px 15px;
 }
 
-/* Обёртка переключателя — убираем красный фон, он будет у половинок */
 .alg-toggle-btn {
     padding: 0 !important;
     background-color: transparent !important;
@@ -1443,10 +1438,9 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
 .alg-toggle {
     display: flex;
     width: 100%;
-    gap: 4px; /* небольшой зазор, чтобы было видно, что это две кнопки */
+    gap: 4px;
 }
 
-/* Каждая половина — сама по себе красная кнопка */
 .alg-toggle-part {
     flex: 1;
     padding: 20px 8px;
@@ -1458,11 +1452,11 @@ body:has(#page-algorithms-child-list[style*="display: block"]) .header-title-mai
     background-color: var(--btn-main);
     color: var(--btn-text);
     border-radius: 14px;
-    opacity: 0.35;            /* неактивная — прозрачная */
+    opacity: 0.35;
 }
 
 .alg-toggle-part.active {
-    opacity: 1;               /* активная — полностью видна */
+    opacity: 1;
     background-color: var(--btn-main);
 }
 
@@ -1805,67 +1799,268 @@ body.dark-theme .alg-ref:active {
 }
 
 /* =========================================
-   36. ЖИРНЫЙ ШРИФТ НА КНОПКАХ
+   36. ПЕРЕМЕННЫЕ НАСТРОЕК (переопределяются JS)
    ========================================= */
+:root {
+    /* Текстовые цвета по умолчанию (чёрный на зелёных, белый на красных/синих) */
+    --btn-main-text: #ffffff;
+    --btn-sub-text: #ffffff;
+    --btn-child-text: #ffffff;
+
+    /* Размеры шрифта (три ступени) */
+    --btn-main-size: 20px;
+    --btn-sub-size: 20px;
+    --btn-child-size: 19px;
+
+    /* Жирность (число) */
+    --btn-main-weight: 700;
+    --btn-sub-weight: 700;
+    --btn-child-weight: 700;
+
+    /* Стиль начертания (normal / italic) */
+    --btn-main-fontstyle: normal;
+    --btn-sub-fontstyle: normal;
+    --btn-child-fontstyle: normal;
+}
+
+/* Красные (главное меню, шапка, модалка) */
 .menu-btn,
+.back-btn,
+.modal-close-btn {
+    color: var(--btn-main-text);
+    font-size: var(--btn-main-size);
+    font-weight: var(--btn-main-weight, 700);
+    font-style: var(--btn-main-fontstyle, normal);
+}
+.menu-btn-half { font-size: calc(var(--btn-main-size) - 2px); }
+
+/* Синие (2-й уровень) */
 .accordion-header,
-.template-btn,
 .list-item-btn,
 .calculator-btn,
 .icd10-section-btn,
-.icd10-code-btn,
-.icd10-code-right,
+.icd10-sub-btn,
 .install-copy-btn,
-.back-btn,
-.modal-close-btn,
 .alg-toggle-part,
 #templates-list .accordion-header,
 #algorithms-list .accordion-header,
 #algorithms-child-list .accordion-header {
-    font-weight: 700;
+    color: var(--btn-sub-text);
+    font-size: var(--btn-sub-size);
+    font-weight: var(--btn-sub-weight, 700);
+    font-style: var(--btn-sub-fontstyle, normal);
+}
+.icd10-code-left { font-size: calc(var(--btn-child-size) - 6px); }
+
+/* Зелёные (3-й уровень) */
+.template-btn,
+.icd10-code-btn,
+.icd10-code-right {
+    color: var(--btn-child-text);
+    font-size: var(--btn-child-size);
+    font-weight: var(--btn-child-weight, 700);
+    font-style: var(--btn-child-fontstyle, normal);
 }
 
 /* =========================================
-   37. РАЗМЕР ШРИФТА НА КНОПКАХ
+   37. КНОПКА НАСТРОЕК
    ========================================= */
-.menu-btn { font-size: 20px; }
-.menu-btn-half { font-size: 18px; }
-.accordion-header,
-#templates-list .accordion-header,
-#algorithms-list .accordion-header,
-#algorithms-child-list .accordion-header { font-size: 20px; }
-.template-btn { font-size: 19px; }
-.list-item-btn { font-size: 19px; }
-.calculator-btn { font-size: 17px; }
-.icd10-section-btn { font-size: 17px; }
-.icd10-code-right { font-size: 16px; }
-.icd10-code-left { font-size: 14px; }
-.install-copy-btn { font-size: 19px; }
-.back-btn { font-size: 17px; }
-.modal-close-btn { font-size: 19px; }
-.alg-toggle-part { font-size: 18px; }
+.settings-btn {
+    background: var(--panel-sub-bg);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.settings-btn:active { transform: rotate(45deg) scale(0.95); }
+.settings-btn.hidden-btn { display: none; }
 
 /* =========================================
-   38. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
+   38. МОДАЛЬНОЕ ОКНО НАСТРОЕК
+   ========================================= */
+#settings-modal .modal-content { max-width: 440px; }
+#settings-modal .modal-scroll-area { padding: 16px 16px 8px; }
+#settings-modal .modal-header { font-size: 20px; margin-bottom: 10px; }
+#settings-modal .modal-close-btn { padding: 10px 20px; font-size: 16px; margin: 10px 16px; }
+
+.settings-section {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--panel-border);
+}
+.settings-section:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.settings-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.settings-theme-toggle {
+    display: flex;
+    gap: 6px;
+}
+.settings-theme-btn {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.settings-theme-btn.active { border-color: var(--btn-main); }
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 3px 0;
+}
+.settings-label {
+    font-size: 14px;
+    color: var(--text-color);
+    flex: 1;
+}
+
+.settings-palette-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--panel-border);
+    background: var(--panel-bg);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.settings-palette-btn .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 1px solid rgba(0,0,0,0.15);
+    display: block;
+}
+
+.settings-palette-popup {
+    display: none;
+    position: absolute;
+    z-index: 300;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    padding: 8px;
+    width: 200px;
+    right: 16px;
+    top: 60px;
+}
+.settings-palette-popup.open { display: block; }
+
+.settings-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.settings-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    background: #fff;
+}
+.settings-swatch.selected {
+    border-color: var(--text-color);
+    box-shadow: 0 0 0 2px var(--panel-bg) inset;
+}
+
+.settings-text-styles {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+.settings-text-style-btn {
+    flex: 1;
+    padding: 6px 2px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 12px;
+    cursor: pointer;
+}
+.settings-text-style-btn.active { border-color: var(--btn-main); }
+.settings-text-style-btn.bold { font-weight: 700; }
+.settings-text-style-btn.italic { font-style: italic; }
+
+.settings-font-sizes {
+    display: flex;
+    gap: 4px;
+}
+.settings-font-size-btn {
+    flex: 1;
+    padding: 6px 2px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    font-size: 12px;
+    cursor: pointer;
+}
+.settings-font-size-btn.active { border-color: var(--btn-main); }
+
+.settings-reset-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    background: var(--panel-sub-bg);
+    color: var(--text-color);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.settings-reset-btn:active { opacity: 0.8; }
+
+/* =========================================
+   39. ZOOM ТЕКСТА В ТАБЛИЦЕ АЛГОРИТМА (pinch)
    ========================================= */
 .algorithm-zoom-stage {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    /* Не ограничиваем touch-action: даём системе скроллить вертикально,
-       а pinch ловим в JS только при двух пальцах */
 }
 
 .algorithm-scroll-wrapper {
-    --alg-font-size: 12px; /* база; JS меняет это значение при pinch */
+    --alg-font-size: 12px;
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     height: 100%;
 }
 
-/* Размер шрифта берём из переменной — растёт только текст ячеек */
 .algorithm-table td,
 .algorithm-table li,
 .algorithm-table .slide-content,
@@ -1873,13 +2068,26 @@ body.dark-theme .alg-ref:active {
     font-size: var(--alg-font-size, 12px);
 }
 
-/* Заголовок таблицы (шапка) не масштабируется — оставляем как есть */
 .algorithm-table th {
     font-size: 13px;
 }
 
-/* Внутренние отступы ячеек — как в исходнике */
 .algorithm-table td {
     padding: 10px 8px;
 }
 
+/* =========================================
+   40. ZOOM ТЕКСТА В ШАБЛОНАХ И ШПАРГАЛКАХ
+   ========================================= */
+.app-doc-container {
+    --doc-font-size: 16px;
+}
+
+.app-doc-container,
+.app-doc-container p,
+.app-doc-container li,
+.app-doc-container .doc-note,
+.app-doc-container .doc-subtitle,
+.app-doc-container .doc-title {
+    font-size: var(--doc-font-size);
+}
