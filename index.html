@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
-    <title>СМП Шпаргалки2</title>
-    <link rel="stylesheet" href="style.css?v=7">
+    <title>СМП Шпаргалки</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#dc3545">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="СМП Шпаргалки2">
-    <link rel="apple-touch-icon" href="media/icon-192.png">
+    <meta name="apple-mobile-web-app-title" content="СМП Шпаргалки">
+    <link rel="apple-touch-icon" href="media/icon.png">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
             </div>
             <button class="back-btn" id="back-btn" type="button" style="display: none;">Назад</button>
         </div>
-        <h1 id="header-title" class="header-title-main">СМП Шпаргалки2</h1>
+        <h1 id="header-title" class="header-title-main">СМП Шпаргалки</h1>
         <div class="header-right">
             <button id="settings-btn" class="settings-btn" type="button" aria-label="Настройки" title="Настройки">⚙️</button>
             <span id="header-subtitle" class="header-subtitle" style="display: none;">Шаблоны</span>
@@ -44,14 +44,17 @@
             <main class="menu" id="menu">
                 <button class="menu-btn" id="templates-menu-btn" type="button" data-title="Шаблоны карт вызовов">Шаблоны карт вызовов</button>
                 <div class="menu-row">
-                    <button class="menu-btn menu-btn-half" id="algorithms-adult-menu-btn" type="button" data-title="Взрослые алгоритмы">Взрослые алгоритмы</button>
-                    <button class="menu-btn menu-btn-half" id="algorithms-child-menu-btn" type="button" data-title="Детские алгоритмы">Детские алгоритмы</button>
+                    <button class="menu-btn menu-btn-half" id="algorithms-adult-menu-btn" type="button" data-title="Взрослые алгоритмы">Взрослые<br>алгоритмы</button>
+                    <button class="menu-btn menu-btn-half" id="algorithms-child-menu-btn" type="button" data-title="Детские алгоритмы">Детские<br>алгоритмы</button>
                 </div>
                 <button class="menu-btn" id="icd10-menu-btn" type="button" data-title="МКБ-10">МКБ-10</button>
                 <button class="menu-btn" id="apps-menu-btn" type="button" data-title="Приложения к алгоритмам">Приложения к алгоритмам</button>
                 <button class="menu-btn" id="shpargalki-menu-btn" type="button" data-title="Шпаргалки">Шпаргалки</button>
                 <button class="menu-btn" id="calculators-menu-btn" type="button" data-title="Калькуляторы">Калькуляторы</button>
-                <button class="menu-btn" id="install-menu-btn" type="button" data-title="Установка приложения на телефон">Установка приложения</button>
+                <div class="menu-row">
+                    <button class="menu-btn menu-btn-half" id="install-menu-btn" type="button" data-title="Установка приложения на телефон">Установка<br>приложения</button>
+                    <button class="menu-btn menu-btn-half" id="thanks-menu-btn" type="button" data-title="Сказать спасибо">Сказать<br>спасибо</button>
+                </div>
             </main>
             <!-- РЕЗУЛЬТАТЫ ГЛОБАЛЬНОГО ПОИСКА (заменяют меню при вводе) -->
             <div id="global-search-results" class="global-search-results"></div>
@@ -216,7 +219,7 @@
                 <div class="accordion-content" id="Неонатология_Алгоритмы"></div>
                 <div class="accordion-content" id="Детская_Кардиология_Алгоритмы"></div>
                 <div class="accordion-content" id="Детская_Неврология_Алгоритмы"></div>
-                <div class="accordion-content" id="Детские_Инфекционные_заболевания_Алгоритмы"></div>
+                <div class="accordion-content" id="Детские_Инфекционные_Заболевания_Алгоритмы"></div>
                 <div class="accordion-content" id="Детская_Травматология_Алгоритмы"></div>
                 <div class="accordion-content" id="Детская_Хирургия_Алгоритмы"></div>
                 <div class="accordion-content" id="Детская_Урология_Алгоритмы"></div>
@@ -347,6 +350,11 @@
             </div>
         </div>
 
+        <!-- СТРАНИЦА 13: СКАЗАТЬ СПАСИБО -->
+        <div id="page-thanks" style="display: none;">
+            <div class="install-container" id="thanks-content"></div>
+        </div>
+
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО -->
@@ -449,6 +457,7 @@
     <script src="Скрипты/Приложения.js"></script>
     <script src="Скрипты/Угол.js"></script>
     <script src="Скрипты/Установка.js"></script>
+    <script src="Скрипты/Спасибо.js"></script>
     <script src="Скрипты/Шпаргалки.js"></script>
     <script src="Скрипты/Настройка.js"></script>
 
