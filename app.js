@@ -464,6 +464,8 @@ document.addEventListener('DOMContentLoaded', () => {
             setHeader(state.docHeader || '', true);
             if (docPage) docPage.innerHTML = state.html || '';
 
+            const isApps = (state.docSource === 'apps');
+
             if (docPage) {
                 docPage.querySelectorAll('.app-doc-container img').forEach(img => {
                     if (img.closest('.zoom-table-wrap')) return;
@@ -476,11 +478,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     inner.appendChild(img);
                 });
 
-                if (typeof window.initDocTextZoom === 'function') {
+                // Текстовый pinch — только для шаблонов/шпаргалок, НЕ для приложений
+                if (!isApps && typeof window.initDocTextZoom === 'function') {
                     window.initDocTextZoom(docPage);
                 }
             }
 
+            // Зум картинок/таблиц — всегда (в приложениях это основной зум)
             if (docPage && typeof window.initAppZoom === 'function') {
                 docPage.querySelectorAll('.zoom-table-wrap').forEach(window.initAppZoom);
             }
@@ -887,6 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.openAppDocPage = function (item) {
         pushAndRender({
             page: 'app-doc',
+            docSource: 'apps',            // ← приложение: текстовый зум не нужен
             docHeader: item.text || '',
             html: buildAppDocHtml(item),
             scrollKey: 'app-doc:' + (item.text || ''),
@@ -1526,6 +1531,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        const logoModal = document.getElementById('logo-modal');
+        if (logoModal && logoModal.style.display === 'flex') {
+            if (typeof window.closeLogoModal === 'function') window.closeLogoModal();
+            else logoModal.style.display = 'none';
+            return;
+        }
+
         const newState = event.state || { page: 'root', scrollKey: 'main' };
         const prevKey = lastRenderedKey;
 
@@ -1588,28 +1600,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     console.log('СМП Шпаргалки: JavaScript успешно загружен.');
 
-// =========================================
-// 22. РЕГИСТРАЦИЯ SERVICE WORKER (PWA, офлайн)
-// =========================================
-if ('serviceWorker' in navigator) {
-    const params = new URLSearchParams(location.search);
-    if (!params.has('nosw')) {          // ?nosw — временно отключить SW для отладки
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('service-worker.js')
-                .then(reg => console.log('[SW] Зарегистрирован:', reg.scope))
-                .catch(err => console.warn('[SW] Ошибка регистрации:', err));
+    // =========================================
+    // 22. РЕГИСТРАЦИЯ SERVICE WORKER (PWA, офлайн)
+    // =========================================
+    if ('serviceWorker' in navigator) {
+        const params = new URLSearchParams(location.search);
+        if (!params.has('nosw')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('[SW] Зарегистрирован:', reg.scope))
+                    .catch(err => console.warn('[SW] Ошибка регистрации:', err));
+            });
+        }
+    }
+
+    // Авто-обновление страницы, когда активируется новая версия SW
+    if ('serviceWorker' in navigator) {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshing) return;
+            refreshing = true;
+            location.reload();
         });
     }
-}
-
-// Опционально: авто-обновление страницы, когда активируется новая версия SW
-if ('serviceWorker' in navigator) {
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshing) return;
-        refreshing = true;
-        location.reload();
-    });
-}
-
 });
