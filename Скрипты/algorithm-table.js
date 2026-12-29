@@ -8,7 +8,6 @@ window.__prepareAlgRows = function(rows) {
         const wrap = (text) => {
             if (!text) return text;
             let result = text;
-            // Ссылки с пустым id пропускаем — они не должны становиться кликабельными
             const sorted = row.links
                 .filter(link => link.id && link.id.trim() !== '')
                 .sort((a, b) => b.text.length - a.text.length);
@@ -34,6 +33,23 @@ window.__prepareAlgRows = function(rows) {
 
 document.addEventListener('DOMContentLoaded', () => {
     const algorithmRenderContainer = document.getElementById('algorithm-render-container');
+
+    const ALG_SCROLL_PREFIX = 'algScroll:';
+
+    function getScrollKey(title) {
+        return ALG_SCROLL_PREFIX + (title || '');
+    }
+    function loadAlgScroll(title) {
+        try {
+            const v = sessionStorage.getItem(getScrollKey(title));
+            return v ? parseInt(v, 10) || 0 : 0;
+        } catch (e) { return 0; }
+    }
+    function saveAlgScroll(title, value) {
+        try {
+            sessionStorage.setItem(getScrollKey(title), String(value || 0));
+        } catch (e) {}
+    }
 
     function renderAlgorithmTable(title, rows, note) {
         if (!algorithmRenderContainer) return;
@@ -94,6 +110,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const noteEl = algorithmRenderContainer.querySelector('#algorithm-note');
         const tracks = algorithmRenderContainer.querySelectorAll('.swipe-track');
 
+        // Восстановление сохранённой позиции скролла (если есть)
+        const savedScroll = loadAlgScroll(title);
+        if (savedScroll > 0) {
+            requestAnimationFrame(() => {
+                scrollWrapper.scrollTop = savedScroll;
+                setTimeout(() => {
+                    if (scrollWrapper.scrollHeight >= savedScroll) {
+                        scrollWrapper.scrollTop = savedScroll;
+                    }
+                }, 60);
+            });
+        }
+
+        // Сохранение позиции при скролле
+        let scrollSaveTimer = null;
+        scrollWrapper.addEventListener('scroll', () => {
+            clearTimeout(scrollSaveTimer);
+            scrollSaveTimer = setTimeout(() => {
+                saveAlgScroll(title, scrollWrapper.scrollTop);
+            }, 100);
+        }, { passive: true });
+
         // ---- Размер шрифта (pinch) ----
         const BASE_FONT = 12;
         let zoom = 1;
@@ -123,14 +161,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isActive = parseInt(el.getAttribute('data-slide')) === index;
                 el.classList.toggle('active-slide', isActive);
             });
-            // Все треки — на нужную позицию
             tracks.forEach(track => {
                 const width = track.parentElement.clientWidth;
                 setTrackOffset(track, -index * width, animated);
             });
         }
 
-        // Начальное положение треков
         requestAnimationFrame(() => updateSlide(0, false));
 
         window.addEventListener('resize', () => {
@@ -207,7 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Горизонтальный drag — двигаем ВСЕ треки синхронно
                 e.preventDefault();
                 tracks.forEach(track => {
                     const width = track.parentElement.clientWidth;
@@ -256,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, { passive: true });
 
-        // ---- Note (появление в конце прокрутки) ----
+        // ---- Note (появление в конце прокрутки, БЕЗ автопрокрутки вниз) ----
         if (noteEl) {
             let noteShown = false;
             const checkNoteVisibility = () => {
@@ -266,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (atBottom || fitsWithoutScroll) {
                     noteShown = true;
                     noteEl.style.display = 'block';
-                    requestAnimationFrame(() => { scrollWrapper.scrollTop = scrollWrapper.scrollHeight; });
+                    // Автоскролл убран: позиция остаётся наверху (0)
                 }
             };
             scrollWrapper.addEventListener('scroll', checkNoteVisibility, { passive: true });
